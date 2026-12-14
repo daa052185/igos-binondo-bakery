@@ -5,25 +5,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Igo's Binondo Bakery | A Taste if Manila</title>
+<title>Igo's Binondo Bakery | A taste of Manila</title>
 
-<meta name="description" content="Discover traditional Filipino breads and pastries at Igo's Binondo Bakery. Order Pan de Kuchay, Pan de Monggo Pula and Hopiang Monggo online.">
+<meta name="description" content="Traditional Filipino breads and pastries. Preorder Pan de Kuchay, Pan de Monggo Pula and Hopiang Monggo from Igo's Binondo Bakery.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.css">
-
 <style>
+
+/* =========================================
+   BRAND COLORS AND GENERAL STYLING
+========================================= */
+
 :root {
   --red: #781e24;
-  --dark-red: #541318;
+  --dark-red: #501318;
   --gold: #b58a48;
+  --light-gold: #ecd09a;
   --cream: #fbf5e9;
-  --paper: #fffdf7;
+  --white: #fffdf8;
   --ink: #392a22;
   --muted: #786859;
-  --border: #e5d7bf;
+  --border: #e4d6be;
+  --green: #42674b;
 }
 
 * {
@@ -32,6 +37,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 25px;
 }
 
 body {
@@ -61,11 +67,29 @@ a {
   text-decoration: none;
 }
 
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
 .announcement {
   background: var(--dark-red);
-  color: #f6dfad;
+  color: var(--light-gold);
+  padding: 10px;
   text-align: center;
-  padding: 9px 15px;
   font-size: 13px;
   letter-spacing: 2px;
 }
@@ -73,8 +97,8 @@ a {
 header {
   background: var(--red);
   color: var(--cream);
-  padding: 25px 5%;
   border-bottom: 4px solid var(--gold);
+  padding: 24px 5%;
 }
 
 .header-inner {
@@ -83,163 +107,172 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
   flex-wrap: wrap;
+  gap: 22px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 17px;
 }
 
 .logo {
-  width: 65px;
-  height: 65px;
-  border: 2px solid #e7c787;
-  outline: 1px solid #e7c787;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border: 2px solid var(--light-gold);
+  outline: 1px solid var(--light-gold);
   outline-offset: 4px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #f6dfad;
-  font-family: "Noto Serif TC", serif;
   font-size: 32px;
+  color: var(--light-gold);
+  font-family: "Noto Serif TC", serif;
 }
 
 .brand h1 {
   margin: 0;
-  font-size: clamp(26px, 4vw, 40px);
+  font-size: clamp(25px, 4vw, 40px);
 }
 
 .brand p {
-  margin: 4px 0 0;
-  color: #e7c787;
+  margin: 5px 0 0;
+  color: var(--light-gold);
   font-size: 12px;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
 nav {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 18px;
   font-size: 14px;
 }
 
 nav a:hover {
-  color: #e7c787;
+  color: var(--light-gold);
 }
 
 .language {
   padding: 9px;
-  color: white;
-  background: var(--dark-red);
   border: 1px solid var(--gold);
   border-radius: 4px;
+  background: var(--dark-red);
+  color: white;
 }
 
-.cart-button {
-  background: #e7c787;
+.cart-link {
+  background: var(--light-gold);
   color: var(--dark-red);
-  padding: 10px 17px;
-  border: 0;
+  padding: 10px 16px;
   border-radius: 4px;
   font-weight: 700;
 }
 
+/* =========================================
+   HERO SECTION
+========================================= */
+
 .hero {
   min-height: 510px;
-  padding: 80px 24px;
   display: grid;
   place-items: center;
   text-align: center;
+  padding: 70px 24px;
   color: var(--cream);
   background:
-    linear-gradient(110deg,
-      rgba(84,19,24,.94),
-      rgba(84,19,24,.70)),
+    linear-gradient(
+      110deg,
+      rgba(80,19,24,.94),
+      rgba(80,19,24,.70)
+    ),
     url("images/bakery-hero.jpg") center/cover;
   background-color: var(--red);
 }
 
 .hero-content {
   max-width: 800px;
-  padding: 35px 20px;
+  padding: 35px 15px;
   border-top: 1px solid var(--gold);
   border-bottom: 1px solid var(--gold);
 }
 
 .eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 4px;
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
   color: var(--gold);
 }
 
 .hero .eyebrow {
-  color: #f0d29a;
+  color: var(--light-gold);
 }
 
 .hero h2 {
-  font-size: clamp(48px, 8vw, 90px);
+  font-size: clamp(48px, 8vw, 86px);
   margin: 20px 0;
-  font-weight: 600;
 }
 
 .hero p {
-  font-size: 18px;
   max-width: 620px;
   margin: 0 auto 30px;
+  font-size: 18px;
 }
 
 .btn {
   display: inline-block;
+  padding: 13px 23px;
   border: 0;
   border-radius: 4px;
-  padding: 13px 26px;
-  font-weight: 600;
   background: var(--red);
   color: white;
+  font-weight: 600;
   transition: background .2s;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
   background: var(--dark-red);
 }
 
 .btn-gold {
-  background: #e7c787;
+  background: var(--light-gold);
   color: var(--dark-red);
 }
 
-.btn-gold:hover {
-  background: #f5deb0;
+.btn-gold:hover:not(:disabled) {
+  background: #f5dfb6;
 }
 
 .values {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 35px;
-  padding: 22px;
+  justify-content: center;
+  gap: 18px 35px;
+  padding: 20px;
+  background: var(--white);
   border-bottom: 1px solid var(--border);
-  background: var(--paper);
   color: var(--red);
   font-size: 13px;
   font-weight: 600;
 }
 
+/* =========================================
+   PRODUCT CATALOG
+========================================= */
+
 .section {
   max-width: 1200px;
   margin: auto;
-  padding: 75px 24px;
+  padding: 70px 24px;
 }
 
 .section-heading {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 35px;
 }
 
 .section-heading h2 {
@@ -259,13 +292,13 @@ nav a:hover {
 }
 
 .product {
-  background: var(--paper);
+  background: var(--white);
   border: 1px solid var(--border);
   border-radius: 7px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 6px 24px rgba(70,40,20,.05);
+  box-shadow: 0 5px 20px rgba(70,40,20,.05);
 }
 
 .product-photo {
@@ -290,10 +323,10 @@ nav a:hover {
 }
 
 .product-body {
-  padding: 24px;
-  flex: 1;
+  padding: 23px;
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 
 .product h3 {
@@ -303,23 +336,22 @@ nav a:hover {
 }
 
 .chinese-name {
-  font-family: "Noto Serif TC", serif;
   color: var(--gold);
-  font-size: 15px;
-  margin-top: 5px;
+  font-family: "Noto Serif TC", serif;
+  margin-top: 6px;
 }
 
 .description {
   color: var(--muted);
-  flex: 1;
   font-size: 14px;
+  flex: 1;
 }
 
 .price {
-  color: var(--red);
+  font-size: 25px;
   font-weight: 700;
-  font-size: 23px;
-  margin: 10px 0;
+  color: var(--red);
+  margin: 12px 0;
 }
 
 .unit {
@@ -331,20 +363,266 @@ nav a:hover {
 .order-controls {
   display: flex;
   gap: 10px;
-  margin-top: 10px;
 }
 
-.quantity {
-  width: 65px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: white;
+.order-controls input {
+  width: 68px;
 }
 
 .order-controls button {
   flex: 1;
 }
+
+/* =========================================
+   ORDER POLICY
+========================================= */
+
+.policy {
+  background: #efe2ca;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.policy-inner {
+  max-width: 1000px;
+  margin: auto;
+  padding: 60px 25px;
+  text-align: center;
+}
+
+.policy-inner h2 {
+  color: var(--red);
+  font-size: 44px;
+  margin: 15px 0;
+}
+
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.policy-item {
+  padding: 22px 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.policy-item strong {
+  display: block;
+  color: var(--red);
+  font-size: 27px;
+}
+
+.policy-item span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* =========================================
+   CART AND CHECKOUT
+========================================= */
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: start;
+  gap: 25px;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 27px;
+}
+
+.panel h3 {
+  color: var(--red);
+  font-size: 32px;
+  margin: 0 0 20px;
+}
+
+.cart-row {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-row-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.small-button {
+  border: 1px solid var(--border);
+  background: var(--cream);
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  color: var(--red);
+}
+
+.remove-button {
+  background: none;
+  border: none;
+  color: var(--red);
+  font-size: 12px;
+  text-decoration: underline;
+  margin-left: auto;
+}
+
+.totals {
+  margin-top: 20px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 8px 0;
+}
+
+.grand-total {
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.minimum-progress {
+  height: 9px;
+  border-radius: 10px;
+  background: #eee2ce;
+  overflow: hidden;
+  margin-top: 22px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--green);
+  transition: width .3s;
+}
+
+.minimum-message {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.notice {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.payment-box {
+  background: #f5ebd7;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.payment-box strong {
+  color: var(--red);
+}
+
+.payment-deadline {
+  font-size: 17px;
+  color: var(--red);
+  font-weight: 700;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+input, select, textarea {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--ink);
+  padding: 12px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.field {
+  margin-bottom: 17px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.checkbox-label input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.error-message {
+  color: var(--red);
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.success-message {
+  color: var(--green);
+  font-size: 14px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: var(--dark-red);
+  color: white;
+  padding: 15px 23px;
+  border-radius: 5px;
+  box-shadow: 0 5px 25px #0002;
+  z-index: 1000;
+  max-width: calc(100% - 50px);
+}
+
+/* =========================================
+   STORY AND CONTACT
+========================================= */
 
 .story {
   background: #efe2ca;
@@ -354,7 +632,13 @@ nav a:hover {
 .story-inner {
   max-width: 800px;
   margin: auto;
-  padding: 80px 25px;
+  padding: 75px 25px;
+}
+
+.story-symbol {
+  font-family: "Noto Serif TC", serif;
+  font-size: 50px;
+  color: var(--red);
 }
 
 .story h2 {
@@ -363,78 +647,30 @@ nav a:hover {
   margin: 15px 0;
 }
 
-.story-symbol {
-  color: var(--red);
-  font-size: 48px;
-  font-family: "Noto Serif TC", serif;
-}
-
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
-  gap: 50px;
+  gap: 35px;
 }
 
 .contact-info h3 {
-  font-size: 32px;
   color: var(--red);
+  font-size: 32px;
 }
 
 .contact-info a {
   overflow-wrap: anywhere;
 }
 
-.contact-form {
-  padding: 30px;
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-}
-
-label {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.field {
-  margin-bottom: 18px;
-}
-
-.contact-form input,
-.contact-form textarea,
-.contact-form select {
-  width: 100%;
-  border: 1px solid var(--border);
-  background: white;
-  padding: 12px;
-  border-radius: 4px;
-}
-
-.contact-form textarea {
-  min-height: 140px;
-  resize: vertical;
-}
-
-.contact-form button {
-  width: 100%;
-}
-
-.notice {
-  font-size: 12px;
-  color: var(--muted);
-}
-
 footer {
   background: var(--dark-red);
   color: #f5e5c8;
-  padding: 50px 25px 25px;
   text-align: center;
+  padding: 45px 25px 25px;
 }
 
 footer h2 {
-  font-size: 35px;
+  font-size: 36px;
   margin: 0;
 }
 
@@ -450,17 +686,13 @@ footer p {
   margin: 20px 0;
 }
 
-:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
-}
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
 
-@media(max-width: 800px) {
-  .header-inner {
-    justify-content: center;
-  }
+@media(max-width: 850px) {
 
-  nav {
+  .header-inner, nav {
     justify-content: center;
   }
 
@@ -468,258 +700,693 @@ footer p {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .checkout-layout,
   .contact-layout {
     grid-template-columns: 1fr;
-    gap: 20px;
+  }
+
+  .policy-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media(max-width: 540px) {
-  .products {
+
+  .products,
+  .form-grid {
     grid-template-columns: 1fr;
   }
 
   .hero {
-    min-height: 440px;
+    min-height: 430px;
     padding: 45px 20px;
   }
 
   .section {
-    padding: 50px 18px;
+    padding: 45px 17px;
   }
 
-  .values {
-    gap: 12px 20px;
-  }
-
-  .contact-form {
-    padding: 20px;
+  .panel {
+    padding: 19px;
   }
 
   .brand p {
     letter-spacing: 1px;
   }
+
+  .brand h1 {
+    font-size: 27px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+    font-size: 26px;
+  }
 }
+
 </style>
 </head>
 
 <body>
+
+<!-- ======================================
+     HEADER
+======================================= -->
 
 <div class="announcement">
   Mabuhay! · 歡迎光臨！
 </div>
 
 <header id="home">
+
   <div class="header-inner">
 
-    <a class="brand" href="#home">
+    <a href="#home" class="brand">
+
       <div class="logo" aria-hidden="true">餅</div>
+
       <div>
         <h1>Igo's Binondo Bakery</h1>
         <p>菲華傳統餅家 · FILIPINO-CHINESE BAKERY</p>
       </div>
+
     </a>
 
     <nav aria-label="Main navigation">
+
       <a href="#home" data-i18n="home">Home</a>
       <a href="#shop" data-i18n="shop">Shop</a>
+      <a href="#policy" data-i18n="policy">Ordering Guide</a>
       <a href="#story" data-i18n="story">Our Story</a>
       <a href="#contact" data-i18n="contact">Contact</a>
 
       <select id="language" class="language"
         aria-label="Website language">
+
         <option value="en">English</option>
         <option value="tl">Tagalog</option>
         <option value="zh">普通話 Mandarin</option>
         <option value="teo">潮州話 Teochew</option>
         <option value="hok">福建話 Hokkien</option>
+
       </select>
 
-      <button class="cart-button snipcart-checkout">
-        <span data-i18n="cart">Cart</span>
-        (<span class="snipcart-items-count">0</span>)
-      </button>
+      <a href="#checkout" class="cart-link">
+        🛍 <span data-i18n="basket">Basket</span>
+        (<span id="cartCount">0</span>)
+      </a>
+
     </nav>
 
   </div>
+
 </header>
 
 <main>
 
+<!-- ======================================
+     HERO
+======================================= -->
+
 <section class="hero">
+
   <div class="hero-content">
+
     <div class="eyebrow" data-i18n="heritage">
-      Inspired by the heart of Binondo
+      Inspired by the heart of old Manila
     </div>
 
-    <h2 data-i18n="heroTitle">A Taste of Heritage.</h2>
+    <h2 data-i18n="heroTitle">
+      A Taste of Heritage.
+    </h2>
 
     <p data-i18n="heroText">
       Traditional flavors. Timeless recipes.
-      Filipino-Chinese baking made with care.
+      Filipino baking made with care.
     </p>
 
-    <a class="btn btn-gold" href="#shop"
-      data-i18n="orderNow">Order Online</a>
+    <a href="#shop" class="btn btn-gold"
+      data-i18n="orderNow">
+      Preorder Your Favorites
+    </a>
+
   </div>
+
 </section>
 
 <div class="values">
-  <span data-i18n="value1">✦ Traditional Flavors</span>
-  <span data-i18n="value2">✦ Filipino-Chinese Heritage</span>
-  <span data-i18n="value3">✦ Secure Online Checkout</span>
+
+  <span data-i18n="value1">
+    ✦ Traditional Filipino Flavors
+  </span>
+
+  <span data-i18n="value2">
+    ✦ Baked to Order
+  </span>
+
+  <span data-i18n="value3">
+    ✦ Pickup & Delivery
+  </span>
+
 </div>
+
+<!-- ======================================
+     PRODUCTS
+======================================= -->
 
 <section id="shop" class="section">
 
   <div class="section-heading">
+
     <div class="eyebrow" data-i18n="collection">
       Our Signature Collection
     </div>
-    <h2 data-i18n="shopTitle">From Our Bakery</h2>
+
+    <h2 data-i18n="shopTitle">
+      From Our Bakery
+    </h2>
+
     <p data-i18n="shopText">
-      Discover your next favorite traditional treat.
+      Choose your favorites and let us bake
+      something special for you.
     </p>
-  </div>
-
-  <div class="products">
-
-    <!-- PRODUCT 1 -->
-    <article class="product">
-      <div class="product-photo">
-        <span aria-hidden="true">🥯</span>
-        <img src="images/pan-de-kuchay.jpg"
-          alt="Pan de Kuchay"
-          onerror="this.style.display='none'">
-      </div>
-
-      <div class="product-body">
-        <h3>Pan de Kuchay</h3>
-        <div class="chinese-name">韭菜麵包</div>
-
-        <p class="description" data-i18n="desc1">
-          A savory bread filled with fragrant Chinese chives.
-        </p>
-
-        <div class="price">
-          $3.50
-          <span class="unit" data-i18n="unit">/ piece</span>
-        </div>
-
-        <div class="order-controls">
-          <input type="number" id="qty1"
-            class="quantity" value="1" min="1" max="100"
-            aria-label="Pan de Kuchay quantity">
-
-          <button class="btn snipcart-add-item"
-            data-item-id="pan-de-kuchay"
-            data-item-name="Pan de Kuchay"
-            data-item-price="3.50"
-            data-item-url="/igos-binondo-bakery/"
-            data-item-description="Savory Chinese chive bread"
-            data-item-quantity="1"
-            data-i18n="addCart">
-            Add to Cart
-          </button>
-        </div>
-      </div>
-    </article>
-
-    <!-- PRODUCT 2 -->
-    <article class="product">
-      <div class="product-photo">
-        <span aria-hidden="true">🍞</span>
-        <img src="images/pan-de-monggo-pula.jpg"
-          alt="Pan de Monggo Pula"
-          onerror="this.style.display='none'">
-      </div>
-
-      <div class="product-body">
-        <h3>Pan de Monggo Pula</h3>
-        <div class="chinese-name">紅豆麵包</div>
-
-        <p class="description" data-i18n="desc2">
-          Soft bread with a sweet red bean filling.
-        </p>
-
-        <div class="price">
-          $3.50
-          <span class="unit" data-i18n="unit">/ piece</span>
-        </div>
-
-        <div class="order-controls">
-          <input type="number" id="qty2"
-            class="quantity" value="1" min="1" max="100"
-            aria-label="Pan de Monggo Pula quantity">
-
-          <button class="btn snipcart-add-item"
-            data-item-id="pan-de-monggo-pula"
-            data-item-name="Pan de Monggo Pula"
-            data-item-price="3.50"
-            data-item-url="/igos-binondo-bakery/"
-            data-item-description="Sweet red bean bread"
-            data-item-quantity="1"
-            data-i18n="addCart">
-            Add to Cart
-          </button>
-        </div>
-      </div>
-    </article>
-
-    <!-- PRODUCT 3 -->
-    <article class="product">
-      <div class="product-photo">
-        <span aria-hidden="true">🥮</span>
-        <img src="images/hopiang-monggo.jpg"
-          alt="Hopiang Monggo"
-          onerror="this.style.display='none'">
-      </div>
-
-      <div class="product-body">
-        <h3>Hopiang Monggo</h3>
-        <div class="chinese-name">綠豆餅</div>
-
-        <p class="description" data-i18n="desc3">
-          Traditional flaky hopia with sweet mung bean filling.
-        </p>
-
-        <div class="price">
-          $2.50
-          <span class="unit" data-i18n="unit">/ piece</span>
-        </div>
-
-        <div class="order-controls">
-          <input type="number" id="qty3"
-            class="quantity" value="1" min="1" max="100"
-            aria-label="Hopiang Monggo quantity">
-
-          <button class="btn snipcart-add-item"
-            data-item-id="hopiang-monggo"
-            data-item-name="Hopiang Monggo"
-            data-item-price="2.50"
-            data-item-url="/igos-binondo-bakery/"
-            data-item-description="Traditional mung bean hopia"
-            data-item-quantity="1"
-            data-i18n="addCart">
-            Add to Cart
-          </button>
-        </div>
-      </div>
-    </article>
 
   </div>
 
-  <div style="text-align:center; margin-top:35px;">
-    <button class="btn snipcart-checkout"
-      data-i18n="checkout">
-      View Cart & Checkout
-    </button>
+  <!-- Products generated by JavaScript -->
+
+  <div class="products" id="productList"></div>
+
+  <div style="text-align:center;margin-top:30px;">
+
+    <a href="#checkout" class="btn"
+      data-i18n="viewBasket">
+      View Basket & Schedule Order
+    </a>
+
   </div>
 
 </section>
 
+<!-- ======================================
+     ORDERING POLICY
+======================================= -->
+
+<section id="policy" class="policy">
+
+  <div class="policy-inner">
+
+    <div class="eyebrow" data-i18n="policy">
+      Ordering Guide
+    </div>
+
+    <h2 data-i18n="policyTitle">
+      Good Things Take a Little Time!
+    </h2>
+
+    <p data-i18n="policyIntro">
+      To give every order the care and attention
+      it deserves, we kindly ask that you place
+      your order at least one week in advance.
+    </p>
+
+    <div class="policy-grid">
+
+      <div class="policy-item">
+        <strong>$50</strong>
+        <span data-i18n="minimum">
+          Minimum Product Order
+        </span>
+      </div>
+
+      <div class="policy-item">
+        <strong>7</strong>
+        <span data-i18n="advance">
+          Days Advance Notice
+        </span>
+      </div>
+
+      <div class="policy-item">
+        <strong>$5</strong>
+        <span data-i18n="deliveryFee">
+          Delivery Fee
+        </span>
+      </div>
+
+      <div class="policy-item">
+        <strong>48</strong>
+        <span data-i18n="paymentHours">
+          Hours Before Fulfillment: Payment Due
+        </span>
+      </div>
+
+    </div>
+
+    <p data-i18n="policyPayment">
+      Payment is made through Zelle.
+      After we receive your preorder, we will
+      send an email and text message with
+      payment instructions.
+    </p>
+
+    <p data-i18n="policyCancel">
+      To help us reserve your baking schedule,
+      orders without full payment by the
+      payment deadline will be cancelled.
+      Thank you for your understanding!
+    </p>
+
+    <strong>Maraming salamat! · 多謝！</strong>
+
+  </div>
+
+</section>
+
+<!-- ======================================
+     SHOPPING CART AND ORDER FORM
+======================================= -->
+
+<section id="checkout" class="section">
+
+  <div class="section-heading">
+
+    <div class="eyebrow" data-i18n="preorder">
+      Bakery Preorder
+    </div>
+
+    <h2 data-i18n="checkoutTitle">
+      Let's Prepare Your Order
+    </h2>
+
+    <p data-i18n="checkoutIntro">
+      A few little details before we get baking!
+    </p>
+
+  </div>
+
+  <div class="checkout-layout">
+
+    <!-- SHOPPING CART -->
+
+    <div class="panel">
+
+      <h3 data-i18n="yourBasket">Your Basket</h3>
+
+      <div id="cartItems" aria-live="polite"></div>
+
+      <div class="minimum-progress"
+        role="progressbar"
+        aria-label="Minimum order progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        id="progressBar">
+
+        <div class="progress-fill"
+          id="progressFill"></div>
+
+      </div>
+
+      <p id="minimumMessage"
+        class="minimum-message"
+        aria-live="polite"></p>
+
+      <div class="totals">
+
+        <div class="total-row">
+
+          <span data-i18n="subtotal">Subtotal</span>
+
+          <strong id="subtotal">$0.00</strong>
+
+        </div>
+
+        <div class="total-row">
+
+          <span data-i18n="deliveryFee">
+            Delivery Fee
+          </span>
+
+          <strong id="deliveryTotal">$0.00</strong>
+
+        </div>
+
+        <div class="total-row grand-total">
+
+          <span data-i18n="estimatedTotal">
+            Estimated Total
+          </span>
+
+          <span id="grandTotal">$0.00</span>
+
+        </div>
+
+      </div>
+
+      <p class="notice" data-i18n="taxNotice">
+        Any applicable taxes will be confirmed
+        before payment is requested.
+      </p>
+
+      <a href="#shop" class="btn full-width"
+        style="text-align:center;"
+        data-i18n="continueShopping">
+        Continue Shopping
+      </a>
+
+    </div>
+
+    <!-- CUSTOMER ORDER FORM -->
+
+    <form id="orderForm"
+      class="panel"
+      action="https://formsubmit.co/daa052185@gmail.com"
+      method="POST">
+
+      <h3 data-i18n="orderDetails">
+        Order Details
+      </h3>
+
+      <input type="hidden" name="_subject"
+        id="orderSubject"
+        value="New Bakery Preorder">
+
+      <input type="hidden" name="_template"
+        value="table">
+
+      <input type="hidden" name="Order Reference"
+        id="orderReference">
+
+      <input type="hidden" name="Order Items"
+        id="orderItemsField">
+
+      <input type="hidden" name="Product Subtotal"
+        id="orderSubtotalField">
+
+      <input type="hidden" name="Delivery Fee"
+        id="orderDeliveryField">
+
+      <input type="hidden" name="Estimated Total"
+        id="orderTotalField">
+
+      <input type="hidden" name="Payment Deadline"
+        id="paymentDeadlineField">
+
+      <input type="hidden" name="Payment Method"
+        value="Zelle">
+
+      <input type="hidden" name="Order Status"
+        value="Pending Review and Payment">
+
+      <input type="hidden" name="Customer Language"
+        id="customerLanguage">
+
+      <input type="hidden" name="Fulfillment Date and Time"
+        id="fulfillmentField">
+
+      <input type="text" name="_honey"
+        style="display:none;"
+        tabindex="-1" autocomplete="off">
+
+      <div class="field">
+
+        <label for="customerName" data-i18n="name">
+          Full Name
+        </label>
+
+        <input id="customerName"
+          name="Customer Name"
+          autocomplete="name"
+          required>
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label for="customerEmail"
+            data-i18n="email">
+            Email Address
+          </label>
+
+          <input type="email"
+            id="customerEmail"
+            name="email"
+            autocomplete="email"
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="customerPhone"
+            data-i18n="phone">
+            Mobile Phone
+          </label>
+
+          <input type="tel"
+            id="customerPhone"
+            name="Mobile Phone"
+            autocomplete="tel"
+            required>
+
+        </div>
+
+      </div>
+
+      <div class="field">
+
+        <label for="fulfillment"
+          data-i18n="fulfillment">
+          How Would You Like Your Order?
+        </label>
+
+        <select id="fulfillment"
+          name="Fulfillment Method">
+
+          <option value="Pickup"
+            data-i18n="pickup">
+            Pickup — Free
+          </option>
+
+          <option value="Delivery"
+            data-i18n="delivery">
+            Delivery — $5
+          </option>
+
+        </select>
+
+      </div>
+
+      <div id="addressFields" hidden>
+
+        <div class="field">
+
+          <label for="street"
+            data-i18n="street">
+            Delivery Address
+          </label>
+
+          <input id="street"
+            name="Delivery Address"
+            autocomplete="street-address"
+            disabled>
+
+        </div>
+
+        <div class="form-grid">
+
+          <div class="field">
+
+            <label for="city" data-i18n="city">
+              City
+            </label>
+
+            <input id="city"
+              name="Delivery City"
+              autocomplete="address-level2"
+              disabled>
+
+          </div>
+
+          <div class="field">
+
+            <label for="zip" data-i18n="zip">
+              ZIP Code
+            </label>
+
+            <input id="zip"
+              name="Delivery ZIP"
+              autocomplete="postal-code"
+              pattern="[0-9]{5}(-[0-9]{4})?"
+              disabled>
+
+          </div>
+
+        </div>
+
+        <p class="notice" data-i18n="deliveryNotice">
+          Delivery availability will be confirmed
+          before payment is requested.
+        </p>
+
+      </div>
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label for="orderDate"
+            data-i18n="date">
+            Requested Date
+          </label>
+
+          <input type="date"
+            id="orderDate"
+            name="Requested Date"
+            required>
+
+        </div>
+
+        <div class="field">
+
+          <label for="orderTime"
+            data-i18n="time">
+            Requested Time
+          </label>
+
+          <input type="time"
+            id="orderTime"
+            name="Requested Time"
+            value="12:00"
+            required>
+
+        </div>
+
+      </div>
+
+      <p class="notice" data-i18n="dateNotice">
+        Please allow at least seven days.
+        All times are Las Vegas local time.
+        Your requested schedule is subject to
+        confirmation.
+      </p>
+
+      <div class="field">
+
+        <label for="orderNotes"
+          data-i18n="notes">
+          Special Instructions (Optional)
+        </label>
+
+        <textarea id="orderNotes"
+          name="Special Instructions"></textarea>
+
+      </div>
+
+      <!-- PAYMENT DEADLINE -->
+
+      <div class="payment-box">
+
+        <strong data-i18n="paymentTitle">
+          A Little Note About Payment
+        </strong>
+
+        <p data-i18n="paymentText">
+          No payment is collected on this website.
+          We will send your Zelle instructions
+          by email and text after reviewing
+          your order.
+        </p>
+
+        <div data-i18n="dueDate">
+          Your Payment Deadline:
+        </div>
+
+        <div class="payment-deadline"
+          id="paymentDeadline"
+          aria-live="polite">
+          Select your requested date and time.
+        </div>
+
+        <p class="notice" data-i18n="cancelNotice">
+          Full payment must be received by this
+          deadline to keep your baking reservation.
+          Unpaid orders will be cancelled.
+          Thank you for helping us plan ahead!
+        </p>
+
+      </div>
+
+      <label class="checkbox-label">
+
+        <input type="checkbox"
+          id="policyAgreement"
+          name="Ordering Policy Accepted"
+          value="Yes"
+          required>
+
+        <span data-i18n="agreement">
+          I understand the $50 minimum order,
+          seven-day advance notice, $5 delivery
+          fee if applicable, Zelle payment
+          deadline and cancellation policy.
+          I understand that my order is not
+          confirmed until accepted and paid.
+        </span>
+
+      </label>
+
+      <label class="checkbox-label">
+
+        <input type="checkbox"
+          id="communicationConsent"
+          name="Order Communication Consent"
+          value="Yes"
+          required>
+
+        <span data-i18n="consent">
+          I agree to receive email and text
+          messages regarding this order,
+          including payment instructions
+          and order updates.
+        </span>
+
+      </label>
+
+      <p id="orderError"
+        class="error-message"
+        role="alert"></p>
+
+      <button type="submit"
+        id="submitOrder"
+        class="btn full-width"
+        data-i18n="submitOrder">
+        Submit My Preorder
+      </button>
+
+      <p class="notice" data-i18n="submitNotice">
+        Submitting this request does not charge
+        your account or guarantee availability.
+        We look forward to baking for you!
+      </p>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- ======================================
+     OUR STORY
+======================================= -->
+
 <section id="story" class="story">
+
   <div class="story-inner">
+
     <div class="story-symbol">福</div>
 
     <div class="eyebrow" data-i18n="story">
@@ -733,332 +1400,547 @@ footer p {
     <p data-i18n="storyText">
       Igo's Binondo Bakery celebrates the culinary
       traditions that bring Filipino and Chinese
-      communities together. Inspired by the flavors
-      of Manila's historic Chinatown, our bakery
-      honors familiar breads and pastries enjoyed
+      communities together. Inspired by Manila's
+      historic Chinatown, our bakery honors
+      familiar breads and pastries enjoyed
       across generations.
     </p>
 
     <p data-i18n="storyText2">
-      From savory kuchay bread to traditional hopia,
-      every product is a celebration of heritage,
-      family and community.
+      From savory kuchay bread to traditional
+      hopia, every product is a celebration
+      of heritage, family and community.
     </p>
 
-    <a class="btn" href="#shop" data-i18n="orderNow">
-      Order Online
+    <a href="#shop" class="btn"
+      data-i18n="orderNow">
+      Preorder Your Favorites
     </a>
+
   </div>
+
 </section>
+
+<!-- ======================================
+     CONTACT FORM
+======================================= -->
 
 <section id="contact" class="section">
 
   <div class="section-heading">
+
     <div class="eyebrow" data-i18n="contact">
       Contact
     </div>
+
     <h2 data-i18n="contactTitle">
       We'd Love to Hear From You
     </h2>
+
   </div>
 
   <div class="contact-layout">
 
     <div class="contact-info">
+
       <h3>Igo's Binondo Bakery</h3>
 
       <p data-i18n="contactText">
-        Contact us for product inquiries, special
-        orders, pickup or delivery requests,
-        and wholesale opportunities.
+        Questions about our pastries, special
+        orders, delivery or wholesale?
+        We would be delighted to hear from you.
       </p>
 
       <p>
-        <strong data-i18n="email">Email</strong><br>
+        <strong>Las Vegas, Nevada</strong>
+      </p>
+
+      <p>
+
+        <strong data-i18n="email">
+          Email Address
+        </strong>
+
+        <br>
+
         <a href="mailto:daa052185@gmail.com">
           daa052185@gmail.com
         </a>
+
       </p>
 
       <p class="notice" data-i18n="allergy">
-        Please contact us about ingredients and
-        allergens before placing your order.
+        Please contact us about ingredients
+        and allergens before ordering.
       </p>
+
     </div>
 
-    <form class="contact-form"
+    <form class="panel"
       action="https://formsubmit.co/daa052185@gmail.com"
       method="POST">
 
       <input type="hidden" name="_subject"
-        value="New inquiry - Igo's Binondo Bakery">
+        value="New Inquiry - Igo's Binondo Bakery">
 
       <input type="hidden" name="_template"
         value="table">
 
       <input type="text" name="_honey"
-        style="display:none" tabindex="-1"
-        autocomplete="off">
+        style="display:none;"
+        tabindex="-1" autocomplete="off">
 
       <div class="field">
-        <label for="customerName" data-i18n="name">
-          Your Name
+
+        <label for="contactName"
+          data-i18n="name">
+          Full Name
         </label>
-        <input id="customerName" type="text"
-          name="name" autocomplete="name" required>
+
+        <input id="contactName"
+          name="name"
+          autocomplete="name"
+          required>
+
       </div>
 
       <div class="field">
-        <label for="customerEmail" data-i18n="email">
-          Email
+
+        <label for="contactEmail"
+          data-i18n="email">
+          Email Address
         </label>
-        <input id="customerEmail" type="email"
-          name="email" autocomplete="email" required>
+
+        <input type="email"
+          id="contactEmail"
+          name="email"
+          autocomplete="email"
+          required>
+
       </div>
 
       <div class="field">
-        <label for="phone" data-i18n="phone">
-          Phone Number
+
+        <label for="contactPhone"
+          data-i18n="phone">
+          Mobile Phone
         </label>
-        <input id="phone" type="tel"
-          name="phone" autocomplete="tel">
+
+        <input type="tel"
+          id="contactPhone"
+          name="phone">
+
       </div>
 
       <div class="field">
-        <label for="inquiry" data-i18n="inquiry">
-          Type of Inquiry
-        </label>
 
-        <select name="inquiry" id="inquiry">
-          <option value="General"
-            data-i18n="general">General Inquiry</option>
-          <option value="Pickup"
-            data-i18n="pickup">Pickup Request</option>
-          <option value="Delivery"
-            data-i18n="delivery">Delivery Request</option>
-          <option value="Special Order"
-            data-i18n="special">Special Order</option>
-          <option value="Wholesale"
-            data-i18n="wholesale">Wholesale</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="message" data-i18n="message">
+        <label for="contactMessage"
+          data-i18n="message">
           Your Message
         </label>
-        <textarea id="message" name="message"
+
+        <textarea id="contactMessage"
+          name="message"
           required></textarea>
+
       </div>
 
-      <button type="submit" class="btn"
-        data-i18n="send">Send Message</button>
+      <button type="submit"
+        class="btn full-width"
+        data-i18n="send">
+        Send Message
+      </button>
 
       <p class="notice" data-i18n="privacy">
-        Your information will be used to respond
-        to your inquiry.
+        Your information will be used to
+        respond to your inquiry or fulfill
+        your order.
       </p>
 
     </form>
+
   </div>
+
 </section>
 
 </main>
 
+<!-- ======================================
+     FOOTER
+======================================= -->
+
 <footer>
+
   <h2>Igo's Binondo Bakery</h2>
+
   <p>菲華傳統餅家</p>
+
   <p>Mabuhay! · 歡迎光臨！</p>
 
   <div class="footer-links">
+
     <a href="#home" data-i18n="home">Home</a>
     <a href="#shop" data-i18n="shop">Shop</a>
-    <a href="#story" data-i18n="story">Our Story</a>
+    <a href="#policy" data-i18n="policy">Ordering Guide</a>
     <a href="#contact" data-i18n="contact">Contact</a>
+
   </div>
 
+  <p>Las Vegas, Nevada</p>
+
   <p>English · Tagalog · 普通話 · 潮州話 · 福建話</p>
-  <p>© <span id="year">2026</span> Igo's Binondo Bakery.
-    All rights reserved.</p>
+
+  <p>
+    © <span id="year"></span>
+    Igo's Binondo Bakery.
+    All rights reserved.
+  </p>
+
 </footer>
 
-<!-- SNIPCART CHECKOUT -->
-<!-- Replace the placeholder with your public API key -->
-
-<div hidden id="snipcart"
-  data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"
-  data-currency="usd">
-</div>
-
-<script async
-  src="https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.js">
-</script>
+<div id="toast" class="toast"
+  role="status" hidden></div>
 
 <script>
 
-const translations = {
+/* =========================================
+   BUSINESS SETTINGS
+   EDIT THESE VALUES WHEN NEEDED
+========================================= */
 
-  en: {
-    home: "Home",
-    shop: "Shop",
-    story: "Our Story",
-    contact: "Contact",
-    cart: "Cart",
-    heritage: "Inspired by the heart of Binondo",
-    heroTitle: "A Taste of Heritage.",
-    heroText: "Traditional flavors. Timeless recipes. Filipino-Chinese baking made with care.",
-    orderNow: "Order Online",
-    value1: "✦ Traditional Flavors",
-    value2: "✦ Filipino-Chinese Heritage",
-    value3: "✦ Secure Online Checkout",
-    collection: "Our Signature Collection",
-    shopTitle: "From Our Bakery",
-    shopText: "Discover your next favorite traditional treat.",
-    desc1: "A savory bread filled with fragrant Chinese chives.",
-    desc2: "Soft bread with a sweet red bean filling.",
-    desc3: "Traditional flaky hopia with sweet mung bean filling.",
-    unit: "/ piece",
-    addCart: "Add to Cart",
-    checkout: "View Cart & Checkout",
-    storyTitle: "Two Cultures. One Bakery.",
-    storyText: "Igo's Binondo Bakery celebrates the culinary traditions that bring Filipino and Chinese communities together. Inspired by the flavors of Manila's historic Chinatown, our bakery honors familiar breads and pastries enjoyed across generations.",
-    storyText2: "From savory kuchay bread to traditional hopia, every product is a celebration of heritage, family and community.",
-    contactTitle: "We'd Love to Hear From You",
-    contactText: "Contact us for product inquiries, special orders, pickup or delivery requests, and wholesale opportunities.",
-    email: "Email",
-    allergy: "Please contact us about ingredients and allergens before placing your order.",
-    name: "Your Name",
-    phone: "Phone Number",
-    inquiry: "Type of Inquiry",
-    general: "General Inquiry",
-    pickup: "Pickup Request",
-    delivery: "Delivery Request",
-    special: "Special Order",
-    wholesale: "Wholesale",
-    message: "Your Message",
-    send: "Send Message",
-    privacy: "Your information will be used to respond to your inquiry."
-  },
-
-  tl: {
-    home: "Tahanan",
-    shop: "Mamili",
-    story: "Aming Kuwento",
-    contact: "Makipag-ugnayan",
-    cart: "Basket",
-    heritage: "Inspirasyon mula sa puso ng Binondo",
-    heroTitle: "Lasang Pamana.",
-    heroText: "Tradisyonal na lasa at mga resipeng minana. Tinapay at pastry na Pilipino-Tsino.",
-    orderNow: "Umorder Online",
-    value1: "✦ Tradisyonal na Lasa",
-    value2: "✦ Pamanang Pilipino-Tsino",
-    value3: "✦ Ligtas na Pagbabayad",
-    collection: "Mga Natatanging Produkto",
-    shopTitle: "Mula sa Aming Panaderya",
-    shopText: "Tuklasin ang iyong bagong paboritong pagkain.",
-    desc1: "Malinamnam na tinapay na may palamang kuchay.",
-    desc2: "Malambot na tinapay na may matamis na pulang monggo.",
-    desc3: "Tradisyonal na hopia na may matamis na palamang monggo.",
-    unit: "/ piraso",
-    addCart: "Idagdag sa Basket",
-    checkout: "Tingnan ang Basket at Magbayad",
-    storyTitle: "Dalawang Kultura. Isang Panaderya.",
-    storyText: "Ipinagdiriwang ng Igo's Binondo Bakery ang mga tradisyong nagbubuklod sa mga Pilipino at Tsino. Inspirasyon namin ang mga kilalang lasa ng makasaysayang Chinatown ng Maynila.",
-    storyText2: "Mula sa pan de kuchay hanggang sa hopia, ipinagdiriwang namin ang pamana, pamilya at komunidad.",
-    contactTitle: "Makipag-ugnayan sa Amin",
-    contactText: "Magtanong tungkol sa mga produkto, espesyal na order, pickup, delivery at wholesale.",
-    email: "Email",
-    allergy: "Magtanong muna tungkol sa mga sangkap at allergen bago umorder.",
-    name: "Iyong Pangalan",
-    phone: "Numero ng Telepono",
-    inquiry: "Uri ng Katanungan",
-    general: "Pangkalahatang Katanungan",
-    pickup: "Pickup",
-    delivery: "Delivery",
-    special: "Espesyal na Order",
-    wholesale: "Pakyawan",
-    message: "Iyong Mensahe",
-    send: "Ipadala ang Mensahe",
-    privacy: "Gagamitin ang iyong impormasyon upang sagutin ang iyong katanungan."
-  },
-
-  zh: {
-    home: "首頁",
-    shop: "選購商品",
-    story: "品牌故事",
-    contact: "聯絡我們",
-    cart: "購物車",
-    heritage: "源自馬尼拉岷倫洛的傳統風味",
-    heroTitle: "傳承經典，品味家鄉。",
-    heroText: "傳統風味，經典配方。用心製作菲華麵包與糕餅。",
-    orderNow: "立即訂購",
-    value1: "✦ 傳統風味",
-    value2: "✦ 菲華文化傳承",
-    value3: "✦ 安全網上付款",
-    collection: "招牌系列",
-    shopTitle: "本店精選糕餅",
-    shopText: "探索您喜愛的傳統美味。",
-    desc1: "香氣十足的韭菜餡麵包。",
-    desc2: "柔軟麵包搭配香甜紅豆餡。",
-    desc3: "酥皮傳統綠豆餅，內餡香甜。",
-    unit: "/ 個",
-    addCart: "加入購物車",
-    checkout: "查看購物車及結帳",
-    storyTitle: "兩種文化，一家餅店。",
-    storyText: "Igo's Binondo Bakery 致力於傳承菲律賓與華人的飲食文化。以馬尼拉歷史悠久的唐人街為靈感，呈現世代喜愛的麵包與糕餅。",
-    storyText2: "從韭菜麵包到傳統綠豆餅，每一款產品都承載著文化、家庭與社區的情感。",
-    contactTitle: "歡迎與我們聯絡",
-    contactText: "歡迎查詢產品、特別訂單、自取、配送及批發合作。",
-    email: "電子郵件",
-    allergy: "訂購前如有食材或過敏原疑問，請先聯絡我們。",
-    name: "您的姓名",
-    phone: "電話號碼",
-    inquiry: "查詢類別",
-    general: "一般查詢",
-    pickup: "自取查詢",
-    delivery: "配送查詢",
-    special: "特別訂單",
-    wholesale: "批發",
-    message: "您的留言",
-    send: "發送留言",
-    privacy: "您的資料僅用於回覆您的查詢。"
-  }
+const SETTINGS = {
+  minimumOrder: 5000,
+  deliveryFee: 500,
+  advanceDays: 7,
+  paymentHours: 48,
+  timeZone: "America/Los_Angeles"
 };
 
-// Teochew and Hokkien written-language adaptations.
-// Shared traditional Chinese is used for longer content.
-// Native-speaker review is recommended before publication.
+// Prices are in cents.
+// 350 = $3.50
+// 250 = $2.50
+
+const PRODUCTS = [
+  {
+    id: "kuchay",
+    name: "Pan de Kuchay",
+    chinese: "韭菜麵包",
+    price: 350,
+    image: "images/pan-de-kuchay.jpg",
+    emoji: "🥯",
+    description: "desc1"
+  },
+  {
+    id: "monggo-pula",
+    name: "Pan de Monggo Pula",
+    chinese: "紅豆麵包",
+    price: 350,
+    image: "images/pan-de-monggo-pula.jpg",
+    emoji: "🍞",
+    description: "desc2"
+  },
+  {
+    id: "hopia",
+    name: "Hopiang Monggo",
+    chinese: "綠豆餅",
+    price: 250,
+    image: "images/hopiang-monggo.jpg",
+    emoji: "🥮",
+    description: "desc3"
+  }
+];
+
+/* =========================================
+   LANGUAGE TRANSLATIONS
+========================================= */
+
+const translations = {
+
+en: {
+  home: "Home",
+  shop: "Shop",
+  policy: "Ordering Guide",
+  story: "Our Story",
+  contact: "Contact",
+  basket: "Basket",
+  heritage: "Inspired by the heart of Binondo",
+  heroTitle: "A Taste of Heritage.",
+  heroText: "Traditional flavors. Timeless recipes. Filipino-Chinese baking made with care.",
+  orderNow: "Preorder Your Favorites",
+  value1: "✦ Traditional Filipino-Chinese Flavors",
+  value2: "✦ Baked to Order",
+  value3: "✦ Pickup & Delivery",
+  collection: "Our Signature Collection",
+  shopTitle: "From Our Bakery",
+  shopText: "Choose your favorites and let us bake something special for you.",
+  desc1: "Savory bread filled with fragrant Chinese chives.",
+  desc2: "Soft bread with sweet red bean filling.",
+  desc3: "Traditional flaky hopia with sweet mung bean filling.",
+  unit: "/ piece",
+  add: "Add to Basket",
+  viewBasket: "View Basket & Schedule Order",
+  policyTitle: "Good Things Take a Little Time!",
+  policyIntro: "To give every order the care and attention it deserves, we kindly ask that you place your order at least one week in advance.",
+  minimum: "Minimum Product Order",
+  advance: "Days Advance Notice",
+  deliveryFee: "Delivery Fee",
+  paymentHours: "Hours Before Fulfillment: Payment Due",
+  policyPayment: "Payment is made through Zelle. After we receive your preorder, we will send an email and text message with payment instructions.",
+  policyCancel: "To help us reserve your baking schedule, orders without full payment by the payment deadline will be cancelled. Thank you for your understanding!",
+  preorder: "Bakery Preorder",
+  checkoutTitle: "Let's Prepare Your Order",
+  checkoutIntro: "A few little details before we get baking!",
+  yourBasket: "Your Basket",
+  empty: "Your basket is waiting for something delicious!",
+  subtotal: "Subtotal",
+  estimatedTotal: "Estimated Total",
+  taxNotice: "Any applicable taxes will be confirmed before payment is requested.",
+  continueShopping: "Continue Shopping",
+  orderDetails: "Order Details",
+  name: "Full Name",
+  email: "Email Address",
+  phone: "Mobile Phone",
+  fulfillment: "How Would You Like Your Order?",
+  pickup: "Pickup — Free",
+  delivery: "Delivery — $5",
+  street: "Delivery Address",
+  city: "City",
+  zip: "ZIP Code",
+  deliveryNotice: "Delivery availability will be confirmed before payment is requested.",
+  date: "Requested Date",
+  time: "Requested Time",
+  dateNotice: "Please allow at least seven days. All times are Las Vegas local time. Your requested schedule is subject to confirmation.",
+  notes: "Special Instructions (Optional)",
+  paymentTitle: "A Little Note About Payment",
+  paymentText: "No payment is collected on this website. We will send your Zelle instructions by email and text after reviewing your order.",
+  dueDate: "Your Payment Deadline:",
+  selectDate: "Select your requested date and time.",
+  cancelNotice: "Full payment must be received by this deadline to keep your baking reservation. Unpaid orders will be cancelled. Thank you for helping us plan ahead!",
+  agreement: "I understand the $50 minimum order, seven-day advance notice, $5 delivery fee if applicable, Zelle payment deadline and cancellation policy. I understand that my order is not confirmed until accepted and paid.",
+  consent: "I agree to receive email and text messages regarding this order, including payment instructions and order updates.",
+  submitOrder: "Submit My Preorder",
+  submitNotice: "Submitting this request does not charge your account or guarantee availability. We look forward to baking for you!",
+  storyTitle: "Two Cultures. One Bakery.",
+  storyText: "Igo's Binondo Bakery celebrates the culinary traditions that bring Filipino and Chinese communities together. Inspired by Manila's historic Chinatown, our bakery honors familiar breads and pastries enjoyed across generations.",
+  storyText2: "From savory kuchay bread to traditional hopia, every product is a celebration of heritage, family and community.",
+  contactTitle: "We'd Love to Hear From You",
+  contactText: "Questions about our pastries, special orders, delivery or wholesale? We would be delighted to hear from you.",
+  allergy: "Please contact us about ingredients and allergens before ordering.",
+  message: "Your Message",
+  send: "Send Message",
+  privacy: "Your information will be used to respond to your inquiry or fulfill your order.",
+  remove: "Remove",
+  added: "Added to your basket!",
+  minimumMet: "Wonderful! You've reached our minimum order.",
+  remaining: "Add {amount} more to reach our $50 minimum order.",
+  minimumError: "Please reach the $50 minimum product order before submitting.",
+  dateError: "Please choose a date and time at least seven days in advance.",
+  invalidDate: "Please choose a valid date and time.",
+  quantityError: "Please choose a whole-number quantity between 1 and 100.",
+  limitError: "The maximum online quantity is 100 per product. Please contact us for larger orders."
+},
+
+tl: {
+  home: "Tahanan",
+  shop: "Mamili",
+  policy: "Gabay sa Pag-order",
+  story: "Aming Kuwento",
+  contact: "Makipag-ugnayan",
+  basket: "Basket",
+  heritage: "Inspirasyon mula sa puso ng Binondo",
+  heroTitle: "Lasang Pamana.",
+  heroText: "Tradisyonal na lasa at mga resipeng minana. Tinapay at pastry na Pilipino-Tsino.",
+  orderNow: "Magpaunang Order",
+  value1: "✦ Tradisyonal na Lasang Pilipino-Tsino",
+  value2: "✦ Ginagawa Ayon sa Order",
+  value3: "✦ Pickup at Delivery",
+  collection: "Mga Natatanging Produkto",
+  shopTitle: "Mula sa Aming Panaderya",
+  shopText: "Piliin ang iyong mga paborito at ipagluluto namin kayo.",
+  desc1: "Malinamnam na tinapay na may palamang kuchay.",
+  desc2: "Malambot na tinapay na may matamis na pulang monggo.",
+  desc3: "Tradisyonal na hopia na may matamis na palamang monggo.",
+  unit: "/ piraso",
+  add: "Idagdag sa Basket",
+  viewBasket: "Tingnan ang Basket at Iskedyul",
+  policyTitle: "Ang Masarap ay Pinaghahandaan!",
+  policyIntro: "Mangyaring umorder nang hindi bababa sa isang linggo bago ang pickup o delivery upang mapaghandaan namin ang inyong order.",
+  minimum: "Minimum na Order",
+  advance: "Araw na Paunang Abiso",
+  deliveryFee: "Bayad sa Delivery",
+  paymentHours: "Oras Bago ang Pickup o Delivery: Takdang Bayad",
+  policyPayment: "Ang bayad ay sa pamamagitan ng Zelle. Magpapadala kami ng email at text na may mga tagubilin sa pagbabayad.",
+  policyCancel: "Makakansela ang order kapag hindi natanggap ang buong bayad sa takdang oras. Maraming salamat sa inyong pag-unawa!",
+  preorder: "Paunang Order",
+  checkoutTitle: "Ihanda Natin ang Iyong Order",
+  checkoutIntro: "Ilang detalye bago kami magsimulang maghanda!",
+  yourBasket: "Iyong Basket",
+  empty: "Wala pang laman ang iyong basket.",
+  subtotal: "Subtotal",
+  estimatedTotal: "Tinatayang Kabuuan",
+  taxNotice: "Kukumpirmahin ang anumang naaangkop na buwis bago magbayad.",
+  continueShopping: "Magpatuloy sa Pamimili",
+  orderDetails: "Detalye ng Order",
+  name: "Buong Pangalan",
+  email: "Email Address",
+  phone: "Numero ng Cellphone",
+  fulfillment: "Paano Mo Gustong Matanggap ang Order?",
+  pickup: "Pickup — Libre",
+  delivery: "Delivery — $5",
+  street: "Address ng Delivery",
+  city: "Lungsod",
+  zip: "ZIP Code",
+  deliveryNotice: "Kukumpirmahin muna ang availability ng delivery bago magbayad.",
+  date: "Petsa",
+  time: "Oras",
+  dateNotice: "Maglaan ng hindi bababa sa pitong araw. Oras ng Las Vegas ang ginagamit. Kukumpirmahin pa ang iskedyul.",
+  notes: "Espesyal na Tagubilin (Opsyonal)",
+  paymentTitle: "Paalala Tungkol sa Pagbabayad",
+  paymentText: "Walang bayad na kinokolekta sa website. Magpapadala kami ng Zelle instructions sa email at text matapos suriin ang order.",
+  dueDate: "Takdang Oras ng Pagbabayad:",
+  selectDate: "Piliin ang petsa at oras.",
+  cancelNotice: "Kailangang matanggap ang buong bayad bago ang takdang oras. Makakansela ang hindi nabayarang order. Maraming salamat!",
+  agreement: "Nauunawaan ko ang $50 minimum, pitong araw na paunang abiso, $5 delivery fee kung naaangkop, takdang bayad sa Zelle at patakaran sa pagkansela. Hindi pa kumpirmado ang order hangga't hindi tinatanggap at nababayaran.",
+  consent: "Sumasang-ayon akong makatanggap ng email at text tungkol sa aking order at pagbabayad.",
+  submitOrder: "Ipadala ang Aking Order",
+  submitNotice: "Walang awtomatikong bayad sa pagpapadala ng order. Kukumpirmahin pa ang availability. Maraming salamat!",
+  storyTitle: "Dalawang Kultura. Isang Panaderya.",
+  storyText: "Ipinagdiriwang ng Igo's Binondo Bakery ang mga tradisyong nagbubuklod sa mga Pilipino at Tsino. Inspirasyon namin ang mga lasa ng makasaysayang Chinatown ng Maynila.",
+  storyText2: "Mula sa pan de kuchay hanggang sa hopia, ipinagdiriwang namin ang pamana, pamilya at komunidad.",
+  contactTitle: "Makipag-ugnayan sa Amin",
+  contactText: "May tanong tungkol sa aming mga produkto, espesyal na order, delivery o pakyawan? Ikagagalak naming makausap kayo.",
+  allergy: "Magtanong muna tungkol sa mga sangkap at allergen bago umorder.",
+  message: "Iyong Mensahe",
+  send: "Ipadala ang Mensahe",
+  privacy: "Gagamitin ang iyong impormasyon upang sagutin ang katanungan o ihanda ang order.",
+  remove: "Alisin",
+  added: "Naidagdag sa basket!",
+  minimumMet: "Salamat! Naabot mo na ang minimum na order.",
+  remaining: "Magdagdag pa ng {amount} upang maabot ang $50 minimum.",
+  minimumError: "Kailangang umabot sa $50 ang order.",
+  dateError: "Pumili ng petsa at oras na hindi bababa sa pitong araw mula ngayon.",
+  invalidDate: "Pumili ng wastong petsa at oras.",
+  quantityError: "Pumili ng buong bilang mula 1 hanggang 100.",
+  limitError: "Hanggang 100 piraso bawat produkto. Makipag-ugnayan para sa mas malaking order."
+},
+
+zh: {
+  home: "首頁",
+  shop: "選購商品",
+  policy: "訂購須知",
+  story: "品牌故事",
+  contact: "聯絡我們",
+  basket: "購物籃",
+  heritage: "源自馬尼拉岷倫洛的傳統風味",
+  heroTitle: "傳承經典，品味家鄉。",
+  heroText: "傳統風味，經典配方。用心製作菲華麵包與糕餅。",
+  orderNow: "立即預訂",
+  value1: "✦ 傳統菲華風味",
+  value2: "✦ 接單後製作",
+  value3: "✦ 自取及配送",
+  collection: "招牌系列",
+  shopTitle: "本店精選糕餅",
+  shopText: "選擇您喜愛的糕餅，讓我們為您用心製作。",
+  desc1: "香氣十足的韭菜餡麵包。",
+  desc2: "柔軟麵包搭配香甜紅豆餡。",
+  desc3: "酥皮傳統綠豆餅，內餡香甜。",
+  unit: "/ 個",
+  add: "加入購物籃",
+  viewBasket: "查看購物籃及預約",
+  policyTitle: "美味值得等待！",
+  policyIntro: "為了用心準備每一份訂單，敬請至少提前七天預訂。",
+  minimum: "最低商品訂購金額",
+  advance: "天前預訂",
+  deliveryFee: "配送費",
+  paymentHours: "取貨或配送前付款時限（小時）",
+  policyPayment: "本店使用 Zelle 收款。收到預訂後，我們將透過電子郵件及簡訊提供付款指示。",
+  policyCancel: "為了妥善安排製作時間，未於付款期限前付清的訂單將被取消。感謝您的理解！",
+  preorder: "糕餅預訂",
+  checkoutTitle: "準備您的訂單",
+  checkoutIntro: "請提供以下資料，讓我們為您準備美味糕餅！",
+  yourBasket: "您的購物籃",
+  empty: "您的購物籃目前是空的。",
+  subtotal: "商品小計",
+  estimatedTotal: "預計總金額",
+  taxNotice: "適用稅費將於付款前確認。",
+  continueShopping: "繼續選購",
+  orderDetails: "訂單資料",
+  name: "您的姓名",
+  email: "電子郵件",
+  phone: "手機號碼",
+  fulfillment: "請選擇取貨方式",
+  pickup: "自取 — 免費",
+  delivery: "配送 — $5",
+  street: "配送地址",
+  city: "城市",
+  zip: "郵遞區號",
+  deliveryNotice: "配送服務將於付款前確認。",
+  date: "預約日期",
+  time: "預約時間",
+  dateNotice: "請至少提前七天預訂。所有時間均為拉斯維加斯當地時間，預約須經確認。",
+  notes: "特別要求（選填）",
+  paymentTitle: "付款溫馨提醒",
+  paymentText: "本網站不直接收款。審核訂單後，我們將透過電子郵件及簡訊提供 Zelle 付款指示。",
+  dueDate: "您的付款期限：",
+  selectDate: "請選擇預約日期及時間。",
+  cancelNotice: "請於付款期限前付清款項，以保留您的預訂。逾期未付款的訂單將被取消。感謝您的配合！",
+  agreement: "本人了解最低訂購金額為50美元、須提前七天預訂、配送費為5美元（如適用），以及 Zelle 付款期限及取消政策。訂單須經接受並付清款項後方可確認。",
+  consent: "本人同意接收與本次訂單及付款相關的電子郵件及簡訊。",
+  submitOrder: "提交預訂",
+  submitNotice: "提交預訂不會直接扣款，亦不代表訂單已確認。感謝您的支持！",
+  storyTitle: "兩種文化，一家餅店。",
+  storyText: "Igo's Binondo Bakery 致力於傳承菲律賓與華人的飲食文化。以馬尼拉歷史悠久的唐人街為靈感，呈現世代喜愛的麵包與糕餅。",
+  storyText2: "從韭菜麵包到傳統綠豆餅，每一款產品都承載著文化、家庭與社區的情感。",
+  contactTitle: "歡迎與我們聯絡",
+  contactText: "歡迎查詢產品、特別訂單、配送及批發合作。",
+  allergy: "訂購前如有食材或過敏原疑問，請先聯絡我們。",
+  message: "您的留言",
+  send: "發送留言",
+  privacy: "您的資料將用於回覆查詢及處理訂單。",
+  remove: "移除",
+  added: "已加入購物籃！",
+  minimumMet: "太好了！您已達到最低訂購金額。",
+  remaining: "再選購 {amount} 即可達到50美元的最低訂購金額。",
+  minimumError: "商品金額須至少達到50美元。",
+  dateError: "請選擇至少七天後的日期及時間。",
+  invalidDate: "請選擇有效的日期及時間。",
+  quantityError: "請輸入1至100之間的整數。",
+  limitError: "每款商品網上訂購上限為100個。大量訂購請聯絡我們。"
+}
+
+};
+
+// Dialect-adapted versions using shared written
+// Traditional Chinese for detailed ordering policies.
 
 translations.teo = {
   ...translations.zh,
-  heritage: "岷倫洛傳統好滋味",
-  heroTitle: "食好味，念家鄉。",
-  heroText: "歡迎光臨！菲華傳統麵包糕餅，用心製作。",
   home: "主頁",
   shop: "買糕餅",
   story: "本店故事",
-  contact: "聯絡阮",
-  orderNow: "來訂購",
+  heritage: "岷倫洛傳統好滋味",
+  heroTitle: "食好味，念家鄉。",
+  heroText: "歡迎光臨！菲華傳統麵包糕餅，用心製作。",
+  orderNow: "來預訂",
   shopTitle: "本店好食糕餅",
-  contactTitle: "歡迎聯絡阮",
-  addCart: "加入購物車",
-  send: "送出留言"
+  policyTitle: "好味值得等！",
+  contactTitle: "歡迎聯絡本店",
+  added: "已加入購物籃！"
 };
 
 translations.hok = {
   ...translations.zh,
-  heritage: "岷倫洛古早味",
-  heroTitle: "古早好滋味。",
-  heroText: "逐家好！用心做的菲華傳統麵包佮糕餅。",
-  home: "首頁",
   shop: "買糕餅",
   story: "阮的故事",
   contact: "聯絡阮",
-  orderNow: "來訂購",
+  heritage: "岷倫洛古早味",
+  heroTitle: "古早好滋味。",
+  heroText: "逐家好！用心做的菲華傳統麵包佮糕餅。",
+  orderNow: "來預訂",
   shopTitle: "阮的招牌糕餅",
+  policyTitle: "好食的物件值得等！",
   contactTitle: "歡迎聯絡阮",
-  addCart: "加入購物車",
-  send: "送出留言"
+  added: "已加入購物籃！"
 };
 
 const languageCodes = {
@@ -1069,11 +1951,603 @@ const languageCodes = {
   hok: "nan-Hant"
 };
 
+/* =========================================
+   APPLICATION STATE
+========================================= */
+
+let currentLanguage = "en";
+let cart = {};
+let toastTimer;
+
+try {
+
+  const savedLanguage =
+    localStorage.getItem("igos-language");
+
+  if (translations[savedLanguage]) {
+    currentLanguage = savedLanguage;
+  }
+
+  const savedCart = JSON.parse(
+    localStorage.getItem("igos-cart") || "{}"
+  );
+
+  PRODUCTS.forEach(product => {
+
+    const quantity = Number(
+      savedCart?.[product.id]
+    );
+
+    if (Number.isInteger(quantity) &&
+        quantity > 0 &&
+        quantity <= 100) {
+
+      cart[product.id] = quantity;
+
+    }
+
+  });
+
+} catch (error) {
+  cart = {};
+}
+
+const $ = id => document.getElementById(id);
+
+function t(key) {
+  return translations[currentLanguage]?.[key]
+    || translations.en[key]
+    || key;
+}
+
+function money(cents) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD"
+  }).format(cents / 100);
+}
+
+function saveCart() {
+  try {
+    localStorage.setItem(
+      "igos-cart",
+      JSON.stringify(cart)
+    );
+  } catch (error) {}
+}
+
+function showToast(message) {
+
+  $("toast").textContent = message;
+  $("toast").hidden = false;
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    $("toast").hidden = true;
+  }, 3000);
+
+}
+
+/* =========================================
+   PRODUCT DISPLAY
+========================================= */
+
+function renderProducts() {
+
+  const previousQuantities = {};
+
+  PRODUCTS.forEach(product => {
+    const input = $("qty-" + product.id);
+
+    if (input) {
+      previousQuantities[product.id] = input.value;
+    }
+  });
+
+  $("productList").innerHTML =
+    PRODUCTS.map(product => `
+
+      <article class="product">
+
+        <div class="product-photo">
+
+          <span aria-hidden="true">
+            ${product.emoji}
+          </span>
+
+          <img src="${product.image}"
+            alt="${product.name}"
+            onerror="this.style.display='none'">
+
+        </div>
+
+        <div class="product-body">
+
+          <h3>${product.name}</h3>
+
+          <div class="chinese-name">
+            ${product.chinese}
+          </div>
+
+          <p class="description">
+            ${t(product.description)}
+          </p>
+
+          <div class="price">
+
+            ${money(product.price)}
+
+            <span class="unit">
+              ${t("unit")}
+            </span>
+
+          </div>
+
+          <div class="order-controls">
+
+            <input type="number"
+              id="qty-${product.id}"
+              min="1" max="100" step="1"
+              value="1"
+              aria-label="${product.name} quantity">
+
+            <button type="button"
+              class="btn"
+              data-add="${product.id}">
+
+              ${t("add")}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    `).join("");
+
+  PRODUCTS.forEach(product => {
+
+    if (previousQuantities[product.id]) {
+      $("qty-" + product.id).value =
+        previousQuantities[product.id];
+    }
+
+  });
+
+}
+
+/* =========================================
+   SHOPPING CART
+========================================= */
+
+function addToCart(id) {
+
+  const input = $("qty-" + id);
+  const quantity = Number(input.value);
+
+  if (!Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > 100) {
+
+    showToast(t("quantityError"));
+    return;
+
+  }
+
+  const newQuantity =
+    (cart[id] || 0) + quantity;
+
+  if (newQuantity > 100) {
+    showToast(t("limitError"));
+    return;
+  }
+
+  cart[id] = newQuantity;
+
+  saveCart();
+  renderCart();
+  showToast(t("added"));
+
+}
+
+function changeQuantity(id, change) {
+
+  const next = (cart[id] || 0) + change;
+
+  if (next > 100) {
+    showToast(t("limitError"));
+    return;
+  }
+
+  if (next <= 0) {
+    delete cart[id];
+  } else {
+    cart[id] = next;
+  }
+
+  saveCart();
+  renderCart();
+
+}
+
+function removeItem(id) {
+
+  delete cart[id];
+
+  saveCart();
+  renderCart();
+
+}
+
+function getTotals() {
+
+  const subtotal = PRODUCTS.reduce(
+    (total, product) =>
+      total + product.price *
+      (cart[product.id] || 0),
+    0
+  );
+
+  const delivery =
+    $("fulfillment").value === "Delivery"
+      ? SETTINGS.deliveryFee
+      : 0;
+
+  const count = PRODUCTS.reduce(
+    (total, product) =>
+      total + (cart[product.id] || 0),
+    0
+  );
+
+  return {
+    subtotal,
+    delivery,
+    count,
+    total: subtotal + delivery
+  };
+
+}
+
+function renderCart() {
+
+  const items = PRODUCTS.filter(
+    product => cart[product.id] > 0
+  );
+
+  if (items.length === 0) {
+
+    $("cartItems").innerHTML =
+      `<p class="notice">${t("empty")}</p>`;
+
+  } else {
+
+    $("cartItems").innerHTML =
+      items.map(product => `
+
+        <div class="cart-row">
+
+          <div class="cart-row-top">
+
+            <strong>${product.name}</strong>
+
+            <strong>
+              ${money(
+                product.price * cart[product.id]
+              )}
+            </strong>
+
+          </div>
+
+          <div class="notice">
+            ${money(product.price)} ${t("unit")}
+          </div>
+
+          <div class="cart-controls">
+
+            <button type="button"
+              class="small-button"
+              data-minus="${product.id}"
+              aria-label="Decrease ${product.name}">
+              −
+            </button>
+
+            <strong>${cart[product.id]}</strong>
+
+            <button type="button"
+              class="small-button"
+              data-plus="${product.id}"
+              aria-label="Increase ${product.name}">
+              +
+            </button>
+
+            <button type="button"
+              class="remove-button"
+              data-remove="${product.id}">
+              ${t("remove")}
+            </button>
+
+          </div>
+
+        </div>
+
+      `).join("");
+
+  }
+
+  const totals = getTotals();
+
+  $("cartCount").textContent = totals.count;
+
+  $("subtotal").textContent =
+    money(totals.subtotal);
+
+  $("deliveryTotal").textContent =
+    money(totals.delivery);
+
+  $("grandTotal").textContent =
+    money(totals.total);
+
+  const progress = Math.min(
+    100,
+    totals.subtotal / SETTINGS.minimumOrder * 100
+  );
+
+  $("progressFill").style.width =
+    progress + "%";
+
+  $("progressBar").setAttribute(
+    "aria-valuenow",
+    Math.round(progress)
+  );
+
+  if (totals.subtotal >= SETTINGS.minimumOrder) {
+
+    $("minimumMessage").textContent =
+      t("minimumMet");
+
+    $("minimumMessage").style.color =
+      "var(--green)";
+
+  } else {
+
+    $("minimumMessage").textContent =
+      t("remaining").replace(
+        "{amount}",
+        money(
+          SETTINGS.minimumOrder - totals.subtotal
+        )
+      );
+
+    $("minimumMessage").style.color =
+      "var(--muted)";
+
+  }
+
+  $("submitOrder").disabled =
+    totals.subtotal < SETTINGS.minimumOrder;
+
+  $("orderError").textContent = "";
+
+}
+
+/* =========================================
+   PICKUP AND DELIVERY
+========================================= */
+
+function updateFulfillment() {
+
+  const isDelivery =
+    $("fulfillment").value === "Delivery";
+
+  $("addressFields").hidden = !isDelivery;
+
+  ["street", "city", "zip"].forEach(id => {
+
+    $(id).required = isDelivery;
+    $(id).disabled = !isDelivery;
+
+  });
+
+  renderCart();
+
+}
+
+/* =========================================
+   LAS VEGAS DATE AND TIME HANDLING
+========================================= */
+
+function zonedParts(date) {
+
+  const formatter = new Intl.DateTimeFormat(
+    "en-CA",
+    {
+      timeZone: SETTINGS.timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    }
+  );
+
+  const parts = {};
+
+  formatter.formatToParts(date).forEach(part => {
+
+    if (part.type !== "literal") {
+      parts[part.type] = part.value;
+    }
+
+  });
+
+  return parts;
+
+}
+
+function vegasDateString(date) {
+
+  const p = zonedParts(date);
+
+  return `${p.year}-${p.month}-${p.day}`;
+
+}
+
+// Convert Las Vegas wall-clock date and time
+// into an actual timestamp, including DST.
+
+function vegasTimestamp(dateString, timeString) {
+
+  if (!dateString || !timeString) {
+    return NaN;
+  }
+
+  const [year, month, day] =
+    dateString.split("-").map(Number);
+
+  const [hour, minute] =
+    timeString.split(":").map(Number);
+
+  const target = Date.UTC(
+    year, month - 1, day, hour, minute, 0
+  );
+
+  let guess = target;
+
+  for (let i = 0; i < 4; i++) {
+
+    const p = zonedParts(new Date(guess));
+
+    const represented = Date.UTC(
+      Number(p.year),
+      Number(p.month) - 1,
+      Number(p.day),
+      Number(p.hour),
+      Number(p.minute),
+      Number(p.second)
+    );
+
+    guess += target - represented;
+
+  }
+
+  const check = zonedParts(new Date(guess));
+
+  const checkDate =
+    `${check.year}-${check.month}-${check.day}`;
+
+  const checkTime =
+    `${check.hour}:${check.minute}`;
+
+  if (checkDate !== dateString ||
+      checkTime !== timeString) {
+
+    return NaN;
+
+  }
+
+  return guess;
+
+}
+
+function earliestOrderTime() {
+
+  return Date.now() +
+    SETTINGS.advanceDays * 24 * 60 * 60 * 1000;
+
+}
+
+function setMinimumDate() {
+
+  $("orderDate").min =
+    vegasDateString(
+      new Date(earliestOrderTime())
+    );
+
+}
+
+function formatDate(timestamp, englishOnly = false) {
+
+  const locale = englishOnly
+    ? "en-US"
+    : currentLanguage === "tl"
+      ? "fil-PH"
+      : ["zh", "teo", "hok"].includes(currentLanguage)
+        ? "zh-TW"
+        : "en-US";
+
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: SETTINGS.timeZone,
+    dateStyle: "full",
+    timeStyle: "short"
+  }).format(new Date(timestamp)) + " (Las Vegas)";
+
+}
+
+function selectedOrderTime() {
+
+  return vegasTimestamp(
+    $("orderDate").value,
+    $("orderTime").value
+  );
+
+}
+
+function updatePaymentDeadline() {
+
+  $("orderError").textContent = "";
+
+  const scheduledTime = selectedOrderTime();
+
+  if (!Number.isFinite(scheduledTime)) {
+
+    $("paymentDeadline").textContent =
+      t("selectDate");
+
+    $("paymentDeadlineField").value = "";
+
+    return;
+
+  }
+
+  if (scheduledTime < earliestOrderTime()) {
+
+    $("paymentDeadline").textContent =
+      t("dateError");
+
+    $("paymentDeadlineField").value = "";
+
+    return;
+
+  }
+
+  const deadline =
+    scheduledTime -
+    SETTINGS.paymentHours * 60 * 60 * 1000;
+
+  $("paymentDeadline").textContent =
+    formatDate(deadline);
+
+  $("paymentDeadlineField").value =
+    formatDate(deadline, true);
+
+}
+
+/* =========================================
+   LANGUAGE SWITCHING
+========================================= */
+
 function changeLanguage(language) {
 
   if (!translations[language]) {
     language = "en";
   }
+
+  currentLanguage = language;
 
   document.documentElement.lang =
     languageCodes[language];
@@ -1081,74 +2555,235 @@ function changeLanguage(language) {
   document.querySelectorAll("[data-i18n]")
     .forEach(element => {
 
-      const key = element.dataset.i18n;
-
       element.textContent =
-        translations[language][key] ||
-        translations.en[key] ||
-        element.textContent;
+        t(element.dataset.i18n);
 
     });
 
-  document.getElementById("language").value =
-    language;
+  $("language").value = language;
 
   try {
-    localStorage.setItem("igos-language", language);
+
+    localStorage.setItem(
+      "igos-language",
+      language
+    );
+
   } catch (error) {}
+
+  renderProducts();
+  renderCart();
+  updatePaymentDeadline();
+
 }
 
-document.getElementById("language")
-  .addEventListener("change", event => {
-    changeLanguage(event.target.value);
-  });
+/* =========================================
+   ORDER SUBMISSION
+========================================= */
 
-let savedLanguage = "en";
+function generateOrderReference() {
 
-try {
-  savedLanguage =
-    localStorage.getItem("igos-language") || "en";
-} catch (error) {}
+  const date = vegasDateString(new Date())
+    .replaceAll("-", "");
 
-changeLanguage(savedLanguage);
+  const random = Array.from(
+    crypto.getRandomValues(new Uint8Array(5)),
+    value => value.toString(16).padStart(2, "0")
+  ).join("").toUpperCase();
 
-// Keep the selected quantity synchronized
-// with the shopping cart product button.
+  return `IGO-${date}-${random}`;
 
-document.querySelectorAll(".order-controls")
-  .forEach(control => {
+}
 
-    const quantity =
-      control.querySelector(".quantity");
+$("orderForm").addEventListener(
+  "submit",
+  function(event) {
 
-    const button =
-      control.querySelector(".snipcart-add-item");
+    $("orderError").textContent = "";
 
-    function updateQuantity() {
-      const value = Math.min(
-        100,
-        Math.max(1, parseInt(quantity.value, 10) || 1)
-      );
+    const totals = getTotals();
 
-      button.setAttribute(
-        "data-item-quantity", String(value)
-      );
+    // Validate the $50 product minimum.
 
-      return value;
+    if (totals.subtotal < SETTINGS.minimumOrder) {
+
+      event.preventDefault();
+
+      $("orderError").textContent =
+        t("minimumError");
+
+      return;
+
     }
 
-    quantity.addEventListener("input", updateQuantity);
+    // Validate the seven-day advance requirement.
 
-    quantity.addEventListener("change", () => {
-      quantity.value = updateQuantity();
-    });
+    const scheduledTime = selectedOrderTime();
 
-    button.addEventListener("click", updateQuantity, true);
+    if (!Number.isFinite(scheduledTime)) {
 
-  });
+      event.preventDefault();
 
-document.getElementById("year").textContent =
+      $("orderError").textContent =
+        t("invalidDate");
+
+      return;
+
+    }
+
+    if (scheduledTime < earliestOrderTime()) {
+
+      event.preventDefault();
+
+      $("orderError").textContent =
+        t("dateError");
+
+      return;
+
+    }
+
+    // Calculate payment due 48 hours before
+    // the requested fulfillment timestamp.
+
+    const deadline =
+      scheduledTime -
+      SETTINGS.paymentHours * 60 * 60 * 1000;
+
+    const reference = generateOrderReference();
+
+    const orderItems = PRODUCTS
+      .filter(product => cart[product.id] > 0)
+      .map(product => {
+
+        const quantity = cart[product.id];
+
+        return (
+          `${product.name} | ` +
+          `Qty: ${quantity} | ` +
+          `Unit: ${money(product.price)} | ` +
+          `Total: ${money(product.price * quantity)}`
+        );
+
+      }).join("\n");
+
+    // Populate the email order summary.
+
+    $("orderReference").value = reference;
+
+    $("orderSubject").value =
+      "NEW PREORDER - " + reference;
+
+    $("orderItemsField").value = orderItems;
+
+    $("orderSubtotalField").value =
+      money(totals.subtotal);
+
+    $("orderDeliveryField").value =
+      money(totals.delivery);
+
+    $("orderTotalField").value =
+      money(totals.total);
+
+    $("paymentDeadlineField").value =
+      formatDate(deadline, true);
+
+    $("fulfillmentField").value =
+      formatDate(scheduledTime, true);
+
+    $("customerLanguage").value =
+      currentLanguage;
+
+    // FormSubmit receives the order request.
+    // No online payment is collected.
+    // Do not mark the order paid or confirmed.
+    // The basket is retained in case submission
+    // fails or the customer needs to return.
+
+    $("submitOrder").disabled = true;
+
+  }
+);
+
+/* =========================================
+   EVENT LISTENERS
+========================================= */
+
+$("productList").addEventListener(
+  "click",
+  event => {
+
+    const button =
+      event.target.closest("[data-add]");
+
+    if (button) {
+      addToCart(button.dataset.add);
+    }
+
+  }
+);
+
+$("cartItems").addEventListener(
+  "click",
+  event => {
+
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    if (button.dataset.minus) {
+      changeQuantity(button.dataset.minus, -1);
+    }
+
+    if (button.dataset.plus) {
+      changeQuantity(button.dataset.plus, 1);
+    }
+
+    if (button.dataset.remove) {
+      removeItem(button.dataset.remove);
+    }
+
+  }
+);
+
+$("language").addEventListener(
+  "change",
+  event => changeLanguage(event.target.value)
+);
+
+$("fulfillment").addEventListener(
+  "change",
+  updateFulfillment
+);
+
+$("orderDate").addEventListener(
+  "change",
+  updatePaymentDeadline
+);
+
+$("orderTime").addEventListener(
+  "change",
+  updatePaymentDeadline
+);
+
+// Restore button state when returning
+// from the external submission page.
+
+window.addEventListener("pageshow", () => {
+  setMinimumDate();
+  renderCart();
+  updatePaymentDeadline();
+});
+
+/* =========================================
+   INITIALIZE WEBSITE
+========================================= */
+
+$("year").textContent =
   new Date().getFullYear();
+
+setMinimumDate();
+changeLanguage(currentLanguage);
+updateFulfillment();
 
 </script>
 
