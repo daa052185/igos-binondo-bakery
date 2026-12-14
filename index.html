@@ -1,0 +1,1156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Igo's Binondo Bakery | Filipino-Chinese Bakery</title>
+
+<meta name="description" content="Discover traditional Filipino-Chinese breads and pastries at Igo's Binondo Bakery. Order Pan de Kuchay, Pan de Monggo Pula and Hopiang Monggo online.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.css">
+
+<style>
+:root {
+  --red: #781e24;
+  --dark-red: #541318;
+  --gold: #b58a48;
+  --cream: #fbf5e9;
+  --paper: #fffdf7;
+  --ink: #392a22;
+  --muted: #786859;
+  --border: #e5d7bf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond",
+    "Noto Serif TC", serif;
+  line-height: 1.15;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button, select {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.announcement {
+  background: var(--dark-red);
+  color: #f6dfad;
+  text-align: center;
+  padding: 9px 15px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+header {
+  background: var(--red);
+  color: var(--cream);
+  padding: 25px 5%;
+  border-bottom: 4px solid var(--gold);
+}
+
+.header-inner {
+  max-width: 1250px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  border: 2px solid #e7c787;
+  outline: 1px solid #e7c787;
+  outline-offset: 4px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #f6dfad;
+  font-family: "Noto Serif TC", serif;
+  font-size: 32px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 40px);
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: #e7c787;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #e7c787;
+}
+
+.language {
+  padding: 9px;
+  color: white;
+  background: var(--dark-red);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+}
+
+.cart-button {
+  background: #e7c787;
+  color: var(--dark-red);
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.hero {
+  min-height: 510px;
+  padding: 80px 24px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--cream);
+  background:
+    linear-gradient(110deg,
+      rgba(84,19,24,.94),
+      rgba(84,19,24,.70)),
+    url("images/bakery-hero.jpg") center/cover;
+  background-color: var(--red);
+}
+
+.hero-content {
+  max-width: 800px;
+  padding: 35px 20px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.hero .eyebrow {
+  color: #f0d29a;
+}
+
+.hero h2 {
+  font-size: clamp(48px, 8vw, 90px);
+  margin: 20px 0;
+  font-weight: 600;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 620px;
+  margin: 0 auto 30px;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 4px;
+  padding: 13px 26px;
+  font-weight: 600;
+  background: var(--red);
+  color: white;
+  transition: background .2s;
+}
+
+.btn:hover {
+  background: var(--dark-red);
+}
+
+.btn-gold {
+  background: #e7c787;
+  color: var(--dark-red);
+}
+
+.btn-gold:hover {
+  background: #f5deb0;
+}
+
+.values {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+  padding: 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 75px 24px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  font-size: clamp(36px, 6vw, 58px);
+  color: var(--red);
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 24px rgba(70,40,20,.05);
+}
+
+.product-photo {
+  aspect-ratio: 4/3;
+  background: #eddfc4;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-photo span {
+  font-size: 65px;
+}
+
+.product-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product h3 {
+  font-size: 30px;
+  color: var(--red);
+  margin: 0;
+}
+
+.chinese-name {
+  font-family: "Noto Serif TC", serif;
+  color: var(--gold);
+  font-size: 15px;
+  margin-top: 5px;
+}
+
+.description {
+  color: var(--muted);
+  flex: 1;
+  font-size: 14px;
+}
+
+.price {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.unit {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.order-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.quantity {
+  width: 65px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: white;
+}
+
+.order-controls button {
+  flex: 1;
+}
+
+.story {
+  background: #efe2ca;
+  text-align: center;
+}
+
+.story-inner {
+  max-width: 800px;
+  margin: auto;
+  padding: 80px 25px;
+}
+
+.story h2 {
+  color: var(--red);
+  font-size: clamp(38px, 6vw, 60px);
+  margin: 15px 0;
+}
+
+.story-symbol {
+  color: var(--red);
+  font-size: 48px;
+  font-family: "Noto Serif TC", serif;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 50px;
+}
+
+.contact-info h3 {
+  font-size: 32px;
+  color: var(--red);
+}
+
+.contact-info a {
+  overflow-wrap: anywhere;
+}
+
+.contact-form {
+  padding: 30px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact-form button {
+  width: 100%;
+}
+
+.notice {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+footer {
+  background: var(--dark-red);
+  color: #f5e5c8;
+  padding: 50px 25px 25px;
+  text-align: center;
+}
+
+footer h2 {
+  font-size: 35px;
+  margin: 0;
+}
+
+footer p {
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media(max-width: 800px) {
+  .header-inner {
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media(max-width: 540px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 440px;
+    padding: 45px 20px;
+  }
+
+  .section {
+    padding: 50px 18px;
+  }
+
+  .values {
+    gap: 12px 20px;
+  }
+
+  .contact-form {
+    padding: 20px;
+  }
+
+  .brand p {
+    letter-spacing: 1px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  Mabuhay! · 歡迎光臨！
+</div>
+
+<header id="home">
+  <div class="header-inner">
+
+    <a class="brand" href="#home">
+      <div class="logo" aria-hidden="true">餅</div>
+      <div>
+        <h1>Igo's Binondo Bakery</h1>
+        <p>菲華傳統餅家 · FILIPINO-CHINESE BAKERY</p>
+      </div>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#home" data-i18n="home">Home</a>
+      <a href="#shop" data-i18n="shop">Shop</a>
+      <a href="#story" data-i18n="story">Our Story</a>
+      <a href="#contact" data-i18n="contact">Contact</a>
+
+      <select id="language" class="language"
+        aria-label="Website language">
+        <option value="en">English</option>
+        <option value="tl">Tagalog</option>
+        <option value="zh">普通話 Mandarin</option>
+        <option value="teo">潮州話 Teochew</option>
+        <option value="hok">福建話 Hokkien</option>
+      </select>
+
+      <button class="cart-button snipcart-checkout">
+        <span data-i18n="cart">Cart</span>
+        (<span class="snipcart-items-count">0</span>)
+      </button>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow" data-i18n="heritage">
+      Inspired by the heart of Binondo
+    </div>
+
+    <h2 data-i18n="heroTitle">A Taste of Heritage.</h2>
+
+    <p data-i18n="heroText">
+      Traditional flavors. Timeless recipes.
+      Filipino-Chinese baking made with care.
+    </p>
+
+    <a class="btn btn-gold" href="#shop"
+      data-i18n="orderNow">Order Online</a>
+  </div>
+</section>
+
+<div class="values">
+  <span data-i18n="value1">✦ Traditional Flavors</span>
+  <span data-i18n="value2">✦ Filipino-Chinese Heritage</span>
+  <span data-i18n="value3">✦ Secure Online Checkout</span>
+</div>
+
+<section id="shop" class="section">
+
+  <div class="section-heading">
+    <div class="eyebrow" data-i18n="collection">
+      Our Signature Collection
+    </div>
+    <h2 data-i18n="shopTitle">From Our Bakery</h2>
+    <p data-i18n="shopText">
+      Discover your next favorite traditional treat.
+    </p>
+  </div>
+
+  <div class="products">
+
+    <!-- PRODUCT 1 -->
+    <article class="product">
+      <div class="product-photo">
+        <span aria-hidden="true">🥯</span>
+        <img src="images/pan-de-kuchay.jpg"
+          alt="Pan de Kuchay"
+          onerror="this.style.display='none'">
+      </div>
+
+      <div class="product-body">
+        <h3>Pan de Kuchay</h3>
+        <div class="chinese-name">韭菜麵包</div>
+
+        <p class="description" data-i18n="desc1">
+          A savory bread filled with fragrant Chinese chives.
+        </p>
+
+        <div class="price">
+          $3.50
+          <span class="unit" data-i18n="unit">/ piece</span>
+        </div>
+
+        <div class="order-controls">
+          <input type="number" id="qty1"
+            class="quantity" value="1" min="1" max="100"
+            aria-label="Pan de Kuchay quantity">
+
+          <button class="btn snipcart-add-item"
+            data-item-id="pan-de-kuchay"
+            data-item-name="Pan de Kuchay"
+            data-item-price="3.50"
+            data-item-url="/igos-binondo-bakery/"
+            data-item-description="Savory Chinese chive bread"
+            data-item-quantity="1"
+            data-i18n="addCart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUCT 2 -->
+    <article class="product">
+      <div class="product-photo">
+        <span aria-hidden="true">🍞</span>
+        <img src="images/pan-de-monggo-pula.jpg"
+          alt="Pan de Monggo Pula"
+          onerror="this.style.display='none'">
+      </div>
+
+      <div class="product-body">
+        <h3>Pan de Monggo Pula</h3>
+        <div class="chinese-name">紅豆麵包</div>
+
+        <p class="description" data-i18n="desc2">
+          Soft bread with a sweet red bean filling.
+        </p>
+
+        <div class="price">
+          $3.50
+          <span class="unit" data-i18n="unit">/ piece</span>
+        </div>
+
+        <div class="order-controls">
+          <input type="number" id="qty2"
+            class="quantity" value="1" min="1" max="100"
+            aria-label="Pan de Monggo Pula quantity">
+
+          <button class="btn snipcart-add-item"
+            data-item-id="pan-de-monggo-pula"
+            data-item-name="Pan de Monggo Pula"
+            data-item-price="3.50"
+            data-item-url="/igos-binondo-bakery/"
+            data-item-description="Sweet red bean bread"
+            data-item-quantity="1"
+            data-i18n="addCart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- PRODUCT 3 -->
+    <article class="product">
+      <div class="product-photo">
+        <span aria-hidden="true">🥮</span>
+        <img src="images/hopiang-monggo.jpg"
+          alt="Hopiang Monggo"
+          onerror="this.style.display='none'">
+      </div>
+
+      <div class="product-body">
+        <h3>Hopiang Monggo</h3>
+        <div class="chinese-name">綠豆餅</div>
+
+        <p class="description" data-i18n="desc3">
+          Traditional flaky hopia with sweet mung bean filling.
+        </p>
+
+        <div class="price">
+          $2.50
+          <span class="unit" data-i18n="unit">/ piece</span>
+        </div>
+
+        <div class="order-controls">
+          <input type="number" id="qty3"
+            class="quantity" value="1" min="1" max="100"
+            aria-label="Hopiang Monggo quantity">
+
+          <button class="btn snipcart-add-item"
+            data-item-id="hopiang-monggo"
+            data-item-name="Hopiang Monggo"
+            data-item-price="2.50"
+            data-item-url="/igos-binondo-bakery/"
+            data-item-description="Traditional mung bean hopia"
+            data-item-quantity="1"
+            data-i18n="addCart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div style="text-align:center; margin-top:35px;">
+    <button class="btn snipcart-checkout"
+      data-i18n="checkout">
+      View Cart & Checkout
+    </button>
+  </div>
+
+</section>
+
+<section id="story" class="story">
+  <div class="story-inner">
+    <div class="story-symbol">福</div>
+
+    <div class="eyebrow" data-i18n="story">
+      Our Story
+    </div>
+
+    <h2 data-i18n="storyTitle">
+      Two Cultures. One Bakery.
+    </h2>
+
+    <p data-i18n="storyText">
+      Igo's Binondo Bakery celebrates the culinary
+      traditions that bring Filipino and Chinese
+      communities together. Inspired by the flavors
+      of Manila's historic Chinatown, our bakery
+      honors familiar breads and pastries enjoyed
+      across generations.
+    </p>
+
+    <p data-i18n="storyText2">
+      From savory kuchay bread to traditional hopia,
+      every product is a celebration of heritage,
+      family and community.
+    </p>
+
+    <a class="btn" href="#shop" data-i18n="orderNow">
+      Order Online
+    </a>
+  </div>
+</section>
+
+<section id="contact" class="section">
+
+  <div class="section-heading">
+    <div class="eyebrow" data-i18n="contact">
+      Contact
+    </div>
+    <h2 data-i18n="contactTitle">
+      We'd Love to Hear From You
+    </h2>
+  </div>
+
+  <div class="contact-layout">
+
+    <div class="contact-info">
+      <h3>Igo's Binondo Bakery</h3>
+
+      <p data-i18n="contactText">
+        Contact us for product inquiries, special
+        orders, pickup or delivery requests,
+        and wholesale opportunities.
+      </p>
+
+      <p>
+        <strong data-i18n="email">Email</strong><br>
+        <a href="mailto:daa052185@gmail.com">
+          daa052185@gmail.com
+        </a>
+      </p>
+
+      <p class="notice" data-i18n="allergy">
+        Please contact us about ingredients and
+        allergens before placing your order.
+      </p>
+    </div>
+
+    <form class="contact-form"
+      action="https://formsubmit.co/daa052185@gmail.com"
+      method="POST">
+
+      <input type="hidden" name="_subject"
+        value="New inquiry - Igo's Binondo Bakery">
+
+      <input type="hidden" name="_template"
+        value="table">
+
+      <input type="text" name="_honey"
+        style="display:none" tabindex="-1"
+        autocomplete="off">
+
+      <div class="field">
+        <label for="customerName" data-i18n="name">
+          Your Name
+        </label>
+        <input id="customerName" type="text"
+          name="name" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="customerEmail" data-i18n="email">
+          Email
+        </label>
+        <input id="customerEmail" type="email"
+          name="email" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="phone" data-i18n="phone">
+          Phone Number
+        </label>
+        <input id="phone" type="tel"
+          name="phone" autocomplete="tel">
+      </div>
+
+      <div class="field">
+        <label for="inquiry" data-i18n="inquiry">
+          Type of Inquiry
+        </label>
+
+        <select name="inquiry" id="inquiry">
+          <option value="General"
+            data-i18n="general">General Inquiry</option>
+          <option value="Pickup"
+            data-i18n="pickup">Pickup Request</option>
+          <option value="Delivery"
+            data-i18n="delivery">Delivery Request</option>
+          <option value="Special Order"
+            data-i18n="special">Special Order</option>
+          <option value="Wholesale"
+            data-i18n="wholesale">Wholesale</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message" data-i18n="message">
+          Your Message
+        </label>
+        <textarea id="message" name="message"
+          required></textarea>
+      </div>
+
+      <button type="submit" class="btn"
+        data-i18n="send">Send Message</button>
+
+      <p class="notice" data-i18n="privacy">
+        Your information will be used to respond
+        to your inquiry.
+      </p>
+
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>Igo's Binondo Bakery</h2>
+  <p>菲華傳統餅家</p>
+  <p>Mabuhay! · 歡迎光臨！</p>
+
+  <div class="footer-links">
+    <a href="#home" data-i18n="home">Home</a>
+    <a href="#shop" data-i18n="shop">Shop</a>
+    <a href="#story" data-i18n="story">Our Story</a>
+    <a href="#contact" data-i18n="contact">Contact</a>
+  </div>
+
+  <p>English · Tagalog · 普通話 · 潮州話 · 福建話</p>
+  <p>© <span id="year">2026</span> Igo's Binondo Bakery.
+    All rights reserved.</p>
+</footer>
+
+<!-- SNIPCART CHECKOUT -->
+<!-- Replace the placeholder with your public API key -->
+
+<div hidden id="snipcart"
+  data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"
+  data-currency="usd">
+</div>
+
+<script async
+  src="https://cdn.snipcart.com/themes/v3.4.1/default/snipcart.js">
+</script>
+
+<script>
+
+const translations = {
+
+  en: {
+    home: "Home",
+    shop: "Shop",
+    story: "Our Story",
+    contact: "Contact",
+    cart: "Cart",
+    heritage: "Inspired by the heart of Binondo",
+    heroTitle: "A Taste of Heritage.",
+    heroText: "Traditional flavors. Timeless recipes. Filipino-Chinese baking made with care.",
+    orderNow: "Order Online",
+    value1: "✦ Traditional Flavors",
+    value2: "✦ Filipino-Chinese Heritage",
+    value3: "✦ Secure Online Checkout",
+    collection: "Our Signature Collection",
+    shopTitle: "From Our Bakery",
+    shopText: "Discover your next favorite traditional treat.",
+    desc1: "A savory bread filled with fragrant Chinese chives.",
+    desc2: "Soft bread with a sweet red bean filling.",
+    desc3: "Traditional flaky hopia with sweet mung bean filling.",
+    unit: "/ piece",
+    addCart: "Add to Cart",
+    checkout: "View Cart & Checkout",
+    storyTitle: "Two Cultures. One Bakery.",
+    storyText: "Igo's Binondo Bakery celebrates the culinary traditions that bring Filipino and Chinese communities together. Inspired by the flavors of Manila's historic Chinatown, our bakery honors familiar breads and pastries enjoyed across generations.",
+    storyText2: "From savory kuchay bread to traditional hopia, every product is a celebration of heritage, family and community.",
+    contactTitle: "We'd Love to Hear From You",
+    contactText: "Contact us for product inquiries, special orders, pickup or delivery requests, and wholesale opportunities.",
+    email: "Email",
+    allergy: "Please contact us about ingredients and allergens before placing your order.",
+    name: "Your Name",
+    phone: "Phone Number",
+    inquiry: "Type of Inquiry",
+    general: "General Inquiry",
+    pickup: "Pickup Request",
+    delivery: "Delivery Request",
+    special: "Special Order",
+    wholesale: "Wholesale",
+    message: "Your Message",
+    send: "Send Message",
+    privacy: "Your information will be used to respond to your inquiry."
+  },
+
+  tl: {
+    home: "Tahanan",
+    shop: "Mamili",
+    story: "Aming Kuwento",
+    contact: "Makipag-ugnayan",
+    cart: "Basket",
+    heritage: "Inspirasyon mula sa puso ng Binondo",
+    heroTitle: "Lasang Pamana.",
+    heroText: "Tradisyonal na lasa at mga resipeng minana. Tinapay at pastry na Pilipino-Tsino.",
+    orderNow: "Umorder Online",
+    value1: "✦ Tradisyonal na Lasa",
+    value2: "✦ Pamanang Pilipino-Tsino",
+    value3: "✦ Ligtas na Pagbabayad",
+    collection: "Mga Natatanging Produkto",
+    shopTitle: "Mula sa Aming Panaderya",
+    shopText: "Tuklasin ang iyong bagong paboritong pagkain.",
+    desc1: "Malinamnam na tinapay na may palamang kuchay.",
+    desc2: "Malambot na tinapay na may matamis na pulang monggo.",
+    desc3: "Tradisyonal na hopia na may matamis na palamang monggo.",
+    unit: "/ piraso",
+    addCart: "Idagdag sa Basket",
+    checkout: "Tingnan ang Basket at Magbayad",
+    storyTitle: "Dalawang Kultura. Isang Panaderya.",
+    storyText: "Ipinagdiriwang ng Igo's Binondo Bakery ang mga tradisyong nagbubuklod sa mga Pilipino at Tsino. Inspirasyon namin ang mga kilalang lasa ng makasaysayang Chinatown ng Maynila.",
+    storyText2: "Mula sa pan de kuchay hanggang sa hopia, ipinagdiriwang namin ang pamana, pamilya at komunidad.",
+    contactTitle: "Makipag-ugnayan sa Amin",
+    contactText: "Magtanong tungkol sa mga produkto, espesyal na order, pickup, delivery at wholesale.",
+    email: "Email",
+    allergy: "Magtanong muna tungkol sa mga sangkap at allergen bago umorder.",
+    name: "Iyong Pangalan",
+    phone: "Numero ng Telepono",
+    inquiry: "Uri ng Katanungan",
+    general: "Pangkalahatang Katanungan",
+    pickup: "Pickup",
+    delivery: "Delivery",
+    special: "Espesyal na Order",
+    wholesale: "Pakyawan",
+    message: "Iyong Mensahe",
+    send: "Ipadala ang Mensahe",
+    privacy: "Gagamitin ang iyong impormasyon upang sagutin ang iyong katanungan."
+  },
+
+  zh: {
+    home: "首頁",
+    shop: "選購商品",
+    story: "品牌故事",
+    contact: "聯絡我們",
+    cart: "購物車",
+    heritage: "源自馬尼拉岷倫洛的傳統風味",
+    heroTitle: "傳承經典，品味家鄉。",
+    heroText: "傳統風味，經典配方。用心製作菲華麵包與糕餅。",
+    orderNow: "立即訂購",
+    value1: "✦ 傳統風味",
+    value2: "✦ 菲華文化傳承",
+    value3: "✦ 安全網上付款",
+    collection: "招牌系列",
+    shopTitle: "本店精選糕餅",
+    shopText: "探索您喜愛的傳統美味。",
+    desc1: "香氣十足的韭菜餡麵包。",
+    desc2: "柔軟麵包搭配香甜紅豆餡。",
+    desc3: "酥皮傳統綠豆餅，內餡香甜。",
+    unit: "/ 個",
+    addCart: "加入購物車",
+    checkout: "查看購物車及結帳",
+    storyTitle: "兩種文化，一家餅店。",
+    storyText: "Igo's Binondo Bakery 致力於傳承菲律賓與華人的飲食文化。以馬尼拉歷史悠久的唐人街為靈感，呈現世代喜愛的麵包與糕餅。",
+    storyText2: "從韭菜麵包到傳統綠豆餅，每一款產品都承載著文化、家庭與社區的情感。",
+    contactTitle: "歡迎與我們聯絡",
+    contactText: "歡迎查詢產品、特別訂單、自取、配送及批發合作。",
+    email: "電子郵件",
+    allergy: "訂購前如有食材或過敏原疑問，請先聯絡我們。",
+    name: "您的姓名",
+    phone: "電話號碼",
+    inquiry: "查詢類別",
+    general: "一般查詢",
+    pickup: "自取查詢",
+    delivery: "配送查詢",
+    special: "特別訂單",
+    wholesale: "批發",
+    message: "您的留言",
+    send: "發送留言",
+    privacy: "您的資料僅用於回覆您的查詢。"
+  }
+};
+
+// Teochew and Hokkien written-language adaptations.
+// Shared traditional Chinese is used for longer content.
+// Native-speaker review is recommended before publication.
+
+translations.teo = {
+  ...translations.zh,
+  heritage: "岷倫洛傳統好滋味",
+  heroTitle: "食好味，念家鄉。",
+  heroText: "歡迎光臨！菲華傳統麵包糕餅，用心製作。",
+  home: "主頁",
+  shop: "買糕餅",
+  story: "本店故事",
+  contact: "聯絡阮",
+  orderNow: "來訂購",
+  shopTitle: "本店好食糕餅",
+  contactTitle: "歡迎聯絡阮",
+  addCart: "加入購物車",
+  send: "送出留言"
+};
+
+translations.hok = {
+  ...translations.zh,
+  heritage: "岷倫洛古早味",
+  heroTitle: "古早好滋味。",
+  heroText: "逐家好！用心做的菲華傳統麵包佮糕餅。",
+  home: "首頁",
+  shop: "買糕餅",
+  story: "阮的故事",
+  contact: "聯絡阮",
+  orderNow: "來訂購",
+  shopTitle: "阮的招牌糕餅",
+  contactTitle: "歡迎聯絡阮",
+  addCart: "加入購物車",
+  send: "送出留言"
+};
+
+const languageCodes = {
+  en: "en",
+  tl: "tl",
+  zh: "zh-Hant",
+  teo: "nan-Hant",
+  hok: "nan-Hant"
+};
+
+function changeLanguage(language) {
+
+  if (!translations[language]) {
+    language = "en";
+  }
+
+  document.documentElement.lang =
+    languageCodes[language];
+
+  document.querySelectorAll("[data-i18n]")
+    .forEach(element => {
+
+      const key = element.dataset.i18n;
+
+      element.textContent =
+        translations[language][key] ||
+        translations.en[key] ||
+        element.textContent;
+
+    });
+
+  document.getElementById("language").value =
+    language;
+
+  try {
+    localStorage.setItem("igos-language", language);
+  } catch (error) {}
+}
+
+document.getElementById("language")
+  .addEventListener("change", event => {
+    changeLanguage(event.target.value);
+  });
+
+let savedLanguage = "en";
+
+try {
+  savedLanguage =
+    localStorage.getItem("igos-language") || "en";
+} catch (error) {}
+
+changeLanguage(savedLanguage);
+
+// Keep the selected quantity synchronized
+// with the shopping cart product button.
+
+document.querySelectorAll(".order-controls")
+  .forEach(control => {
+
+    const quantity =
+      control.querySelector(".quantity");
+
+    const button =
+      control.querySelector(".snipcart-add-item");
+
+    function updateQuantity() {
+      const value = Math.min(
+        100,
+        Math.max(1, parseInt(quantity.value, 10) || 1)
+      );
+
+      button.setAttribute(
+        "data-item-quantity", String(value)
+      );
+
+      return value;
+    }
+
+    quantity.addEventListener("input", updateQuantity);
+
+    quantity.addEventListener("change", () => {
+      quantity.value = updateQuantity();
+    });
+
+    button.addEventListener("click", updateQuantity, true);
+
+  });
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
