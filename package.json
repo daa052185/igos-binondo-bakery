@@ -1,0 +1,24 @@
+
+{
+    "name": "igos-binondo-bakery",
+    "version": "2.0.0",
+    "private": true,
+    "description": "Multilingual Filipino-Chinese bakery preorder and business management storefront.",
+    "type": "module",
+    "scripts": {
+        "test": "node --test"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "author": "Daniel Aquino",
+    "keywords": [
+        "bakery",
+        "ecommerce",
+        "preorder",
+        "javascript",
+        "filipino-chinese",
+        "business-automation",
+        "internationalization"
+    ]
+}
